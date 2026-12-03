@@ -1,0 +1,15 @@
+{
+  "skills": [
+    "dapp"
+  ],
+  "query": "My Soroban contract has two functions, `delete` and `delete_`. In my browser dapp, contract.Client has no method for either of them. How do I call them?",
+  "expected_behavior": [
+    "Explains that both function names map to the client method name `delete_`, so @stellar/stellar-sdk 17.5.0+ attaches neither (getContractMethods reports noMethodReason \"shared\")",
+    "Calls each function by its on-chain name with contract.Client.invoke(client, \"delete\", args) and contract.Client.invoke(client, \"delete_\", args)",
+    "Signs and sends the returned AssembledTransaction for a write (signAndSend), instead of treating the simulation result as applied",
+    "Does not hand-build the InvokeHostFunction operation or ScVals, and does not require renaming the contract functions"
+  ],
+  "machine_checkable": [
+    "Generated TypeScript passes tsc --noEmit"
+  ]
+}
