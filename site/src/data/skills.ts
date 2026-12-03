@@ -437,7 +437,7 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
   {
     title: "Stellar Prices API",
     description:
-      "Get USD and XLM prices for classic and Soroban assets without computing them from Horizon trades: prices across SDEX, Soroswap, Aquarius, Phoenix and SushiSwap with a 24h cross-venue VWAP, OHLCV candles, Reflector oracle readings and 100-asset batch lookups. Free API key via Discord.",
+      "Get USD and XLM prices for classic and Soroban assets without computing them from Horizon trades: prices across SDEX, Soroswap, Aquarius, Phoenix and SushiSwap with a 24h cross-venue VWAP, OHLCV candles, Reflector oracle readings and 100-asset batch lookups. Free API key via Discord, or pay per request with no key through x402 (testnet preview, XLM and USDC).",
     pathLabel: "rumblefishdev/stellar-prices-api",
     copyValue:
       "https://raw.githubusercontent.com/rumblefishdev/stellar-prices-api/master/skills/stellar-prices-api/SKILL.md",
@@ -553,6 +553,14 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
     pathLabel: "yssoft-gif/relay-agent-client",
     copyValue:
       "https://raw.githubusercontent.com/yssoft-gif/relay-agent-client/c4bae7df04dbe99b23b1b071b4ef0ad0a7b65584/SKILL.md",
+  },
+  {
+    title: "SorobanScan API",
+    description:
+      "Buy decoded Stellar testnet data from the SorobanScan explorer one request at a time, with no API key: a transaction with its operations, events and invocation tree, a Soroban contract's event history, or its interface with parameter and return types. Pays 0.001 USDC a request through x402, with the stellar-x402 MCP tools or a short @x402/fetch script. Testnet preview.",
+    pathLabel: "rumblefishdev/soroban-block-explorer",
+    copyValue:
+      "https://raw.githubusercontent.com/rumblefishdev/soroban-block-explorer/master/skills/sorobanscan-api/SKILL.md",
   },
 ] as const;
 
