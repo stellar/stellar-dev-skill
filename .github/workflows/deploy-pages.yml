@@ -26,6 +26,11 @@ on:
 permissions:
   contents: write
 
+# This workflow runs on every push to main, and Doxie merges PRs to main.
+# Read mode lets the build restore the pnpm cache, but it can't write
+# entries that other runs of this repo restore.
+cache-mode: read
+
 concurrency:
   group: gh-pages-write
   cancel-in-progress: false
