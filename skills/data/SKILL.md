@@ -118,7 +118,7 @@ const simulation = await rpc.simulateTransaction(transaction);
 if (StellarSdk.rpc.Api.isSimulationError(simulation)) {
   console.error("Simulation failed:", simulation.error);
 } else if (StellarSdk.rpc.Api.isSimulationSuccess(simulation)) {
-  console.log("Cost:", simulation.cost);
+  console.log("Min resource fee (stroops):", simulation.minResourceFee);
   console.log("Result:", simulation.result);
 }
 ```
