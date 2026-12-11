@@ -451,12 +451,12 @@ SDF-maintained platform for building SEP-compliant anchors.
 - **GitHub**: https://github.com/stellar/java-stellar-anchor-sdk
 
 #### TroqPay
-Global account for people and businesses, with balances in USDC on Stellar. Every account has its own Stellar address, so any Stellar app, wallet or exchange can send it USDC with no API key. The TroqPay API and TypeScript SDK pay out to bank accounts (Pix, SPEI, ACH, wire, SWIFT, SEPA) and to Stellar wallets. In production, the account owner approves each payout in the TroqPay app.
+Global account for people and businesses, with balances in USDC on Stellar. Every account has its own Stellar address, so any Stellar app, wallet or exchange can send it USDC with no API key. Account holders add Brazilian reais by Pix and Mexican pesos by SPEI from accounts in their name, and the money arrives as USDC. The TroqPay API and TypeScript SDK pay out to bank accounts (Pix, SPEI, ACH, wire, SWIFT, SEPA) and to Stellar wallets. In production, the account owner approves each payout in the TroqPay app.
 - **Website**: https://troqpay.com
 - **Docs**: https://docs.troqpay.com
 - **SDK**: https://github.com/troqpay/sdk (`npm install @troqpay/sdk`)
 - **Testnet**: sandbox on Stellar testnet, see https://docs.troqpay.com/guides/quickstart
-- **Use Case**: USDC off-ramp to local bank accounts, supplier and team payouts
+- **Use Case**: USDC on-ramp from BRL and MXN, USDC off-ramp to local bank accounts, supplier and team payouts
 
 ### Block Explorers
 
