@@ -158,7 +158,7 @@ pub fn approve_and_deposit(
 ) {
     caller.require_auth();
     let expiration_ledger = (env.ledger().sequence() + 50).next_multiple_of(50);
-    token::Client::new(&env, &usdc).approve(&caller, &tmm, &amount, &expiration_ledger);
+    token::TokenClient::new(&env, &usdc).approve(&caller, &tmm, &amount, &expiration_ledger);
     TmmClient::new(&env, &tmm).deposit_for_burn(
         &caller, &amount, &destination_domain, &mint_recipient,
         &usdc, &destination_caller, &max_fee, &min_finality_threshold,

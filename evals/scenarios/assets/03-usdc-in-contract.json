@@ -6,6 +6,6 @@
   "expected_behavior": [
     "Uses the Stellar Asset Contract (SAC) for USDC rather than reinventing a token contract",
     "Derives the contract address for the asset (asset.contractId() / stellar contract id asset)",
-    "Calls it through token::Client (SEP-41 interface)"
+    "Calls it through token::TokenClient (SEP-41 interface)"
   ]
 }
