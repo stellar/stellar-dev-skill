@@ -356,7 +356,7 @@ const contractId = asset.contractId(StellarSdk.Networks.TESTNET);
 ### Using SAC in Smart Contracts
 
 ```rust
-use soroban_sdk::{token::Client as TokenClient, Address, Env};
+use soroban_sdk::{token::TokenClient, Address, Env};
 
 pub fn transfer_asset(
     env: Env,
@@ -405,10 +405,12 @@ as `&to` (as above), never `&to.into()`, which fails to compile (E0283).
 - Integration with custom DeFi contracts
 - NFTs or semi-fungible tokens
 
-> Reach for a fully custom token as a last resort. Many of the cases above
-> (royalties, fees, transfer restrictions) can be built with a regular
-> issued Stellar asset plus a thin "SAC admin" contract that drives the
-> SAC's `mint`, `burn`, and `clawback` functions. That keeps the ecosystem
+> Reach for a fully custom token as a last resort. Custom rules for issuance,
+> clawback, and who may hold the token can be built with a regular issued
+> Stellar asset plus a thin "SAC admin" contract that drives the SAC's
+> `mint`, `clawback`, and `set_authorized` functions. An admin contract never
+> sees transfers between holders, so per-transfer fees or royalties do need a
+> custom token. The admin approach keeps the ecosystem
 > compatibility of a normal asset (DEX, anchors, wallets, trustlines) while
 > still layering on custom logic. Prefer a custom contract token only when
 > you need token behavior the SAC genuinely cannot express.

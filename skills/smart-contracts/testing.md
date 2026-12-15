@@ -37,7 +37,7 @@ fn test_basic() {
 
 `env.register` takes constructor args as its second parameter — `env.register(Contract, (admin.clone(),))` for a contract with `__constructor(env, admin)`. Use `env.register_at(&address, Contract, args)` to pin a specific address.
 
-**Resource limits are enforced in tests** (SDK 25+): `Env::default()` applies mainnet CPU/memory limits to invocations, so a contract that would blow the budget in production fails in unit tests — that's a feature. For deliberately heavy tests: `env.cost_estimate().disable_resource_limits()`; to read consumption, `env.cost_estimate().resources()`.
+**Resource limits are enforced in tests** (SDK 25+): `Env::default()` applies mainnet's per-transaction limits (CPU, memory, ledger entries and bytes, events) to invocations, so a contract that would blow the budget in production fails in unit tests — that's a feature. For deliberately heavy tests: `env.cost_estimate().disable_resource_limits()`; to read consumption, `env.cost_estimate().resources()`.
 
 ### Authorization
 
@@ -67,7 +67,7 @@ fn test_auth() {
 }
 ```
 
-`env.auths()` returns `(Address, AuthorizedInvocation)` pairs **for the most recent invocation only** — any later client call (even a read) resets it, so assert immediately after the call under test. Assert the exact tree (function, args, sub-invocations) on security-critical paths so a dropped `require_auth` fails the test. If a contract authorizes calls below the entry point (e.g. via `authorize_as_current_contract`), use `mock_all_auths_allowing_non_root_auth()`.
+`env.auths()` returns `(Address, AuthorizedInvocation)` pairs **for the most recent invocation only** — any later client call (even a read) resets it, so assert immediately after the call under test. Assert the exact tree (function, args, sub-invocations) on security-critical paths so a dropped `require_auth` fails the test. If a contract authorizes calls below the entry point (e.g. via `authorize_as_current_contract`), don't test it with `mock_all_auths_allowing_non_root_auth()`: that mock passes even when the `authorize_as_current_contract` call is missing. `mock_all_auths()` still catches it, as does `mock_auths` with the exact entries.
 
 ### Time and ledger state
 
@@ -126,7 +126,7 @@ stellar contract deploy --wasm target/wasm32v1-none/release/contract.wasm \
   --source-account test-account --network local
 ```
 
-Endpoints: RPC `http://localhost:8000/soroban/rpc`, Horizon `http://localhost:8000`, passphrase `"Standalone Network ; February 2017"`.
+Endpoints: RPC `http://localhost:8000/rpc`, Horizon `http://localhost:8000`, passphrase `"Standalone Network ; February 2017"`.
 
 ## Testnet
 
@@ -224,7 +224,7 @@ Workflow: fuzz interactively to find deep bugs → convert findings to proptest 
 
 Three techniques worth knowing; each is one command plus a doc link:
 
-- **Test snapshots**: every test writes a JSON snapshot of events + final ledger state to `test_snapshots/`. Commit them — diffs expose unintended behavioral changes. (Disable per-env with `Env::new_with_config` if they're noise.) [Docs](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots)
+- **Test snapshots**: every test writes a JSON snapshot of the last call's events + final ledger state to `test_snapshots/`. Events from earlier calls aren't in it, so assert those in the test. Commit them — diffs expose unintended behavioral changes. (Disable per-env with `Env::new_with_config` if they're noise.) [Docs](https://developers.stellar.org/docs/build/guides/testing/differential-tests-with-test-snapshots)
 - **Fork testing**: `stellar snapshot create --address C... --output json --out snapshot.json`, then `Env::from_ledger_snapshot_file("snapshot.json")` to test against real network state. Also useful for upgrade rehearsals: `stellar contract fetch --id C... --out-file deployed.wasm`, register both old and new versions, compare behavior. [Docs](https://developers.stellar.org/docs/build/guides/testing/fork-testing)
 - **Mutation testing**: `cargo install --locked cargo-mutants && cargo mutants` — mutates your source and reports `MISSED` where tests didn't notice. [Docs](https://developers.stellar.org/docs/build/guides/testing/mutation-testing)
 
@@ -232,10 +232,12 @@ Three techniques worth knowing; each is one command plus a doc link:
 
 ```bash
 stellar contract invoke --id CONTRACT_ID --source-account alice --network testnet \
-  --send=no -- function_name --arg value
+  --build-only -- function_name --arg value \
+  | stellar tx simulate --source-account alice --network testnet \
+  | stellar tx decode --output json-formatted
 ```
 
-Simulation reports CPU instructions, ledger reads/writes, and fees without submitting. In unit tests, `env.cost_estimate().resources()` gives the same numbers programmatically.
+The end of the output shows the simulated footprint, CPU instructions, bytes read and written, and resource fee, without submitting. (`--send=no` prints only the return value and events, and adding `--cost` doesn't change that.) In unit tests, `env.cost_estimate().resources()` gives the same numbers programmatically.
 
 ## CI
 
@@ -249,12 +251,12 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - run: rustup target add wasm32v1-none
-      - uses: stellar/stellar-cli@v28.1.0   # the tag picks the CLI version
+      - uses: stellar/stellar-cli@v30.0.1   # the tag picks the CLI version
+      - run: stellar contract build   # first, so tests can import the Wasm
       - run: cargo test
-      - run: stellar contract build
 ```
 
-From `soroban-sdk` 28, `cargo build --target wasm32v1-none` stops with an error. Build Wasm with `stellar contract build` (stellar-cli v25.2.0+).
+From `soroban-sdk` 28, `cargo build --target wasm32v1-none` stops with an error. Build Wasm with `stellar contract build` (stellar-cli v25.2.0+; `soroban-sdk` 30 needs v30.0.0+).
 
 For integration jobs, run `stellar/quickstart` as a service container and deploy with the CLI (`cargo install stellar-cli --locked`).
 
