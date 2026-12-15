@@ -11,7 +11,7 @@ Contracts run as WebAssembly guests in a sandboxed host inside stellar-core. Eac
 - **Reentrancy is blocked by the host.** A contract cannot be re-entered directly or indirectly through normal calls. External calls are still failure/budget/side-effect boundaries — order state updates deliberately.
 - Contract state lives in storage, never in the `#[contract]` struct — `#[contract] pub struct Foo { x: i128 }` does not persist `x`.
 - Everything a contract can reach hangs off `Env`: `storage()`, `events()`, `crypto()`, `ledger()`, `deployer()`, `prng()`, `current_contract_address()`, `invoke_contract()`. There is no I/O, no networking, no clock other than `env.ledger().timestamp()`.
-- `env.prng()` is seeded from ledger state and **predictable** — never use it for keys, auth, or high-stakes randomness.
+- `env.prng()` is seeded from the ledger's transaction set and the transaction's position in it. The seed is **public once the ledger is nominated, and a validator can bias it** — never use it for keys, auth, or high-stakes randomness.
 
 ## Storage
 
@@ -40,7 +40,7 @@ const DAY_IN_LEDGERS: u32 = 17280;
 const BUMP_THRESHOLD: u32 = 30 * DAY_IN_LEDGERS;
 const BUMP_TO: u32 = 120 * DAY_IN_LEDGERS;
 
-// extend_ttl(threshold, extend_to): no-op unless current TTL < threshold,
+// extend_ttl(threshold, extend_to): no-op unless current TTL <= threshold,
 // then sets TTL to extend_to. Idempotent and floor-only — never shortens.
 env.storage().instance().extend_ttl(BUMP_THRESHOLD, BUMP_TO);
 env.storage().persistent().extend_ttl(&DataKey::Balance(user), BUMP_THRESHOLD, BUMP_TO);
@@ -53,13 +53,13 @@ Protocol 26 added bounded variants for persistent and instance storage — usefu
 Two facts that surprise people:
 
 - **Anyone can extend any entry's TTL** via the `ExtendFootprintTTLOp` transaction operation, no contract auth involved. Benevolent keep-alive services are possible — and TTL expiry is **not a security mechanism**. If data must become invalid after a deadline, store the deadline in the value and check it.
-- **Archived is not gone.** Since protocol 23, archived persistent entries declared in a transaction's read-write footprint are restored automatically (you re-pay the storage rent); the CLI and SDKs handle this during simulation. Temporary entries have no such path — expired means deleted.
+- **Archived is not gone.** Since protocol 23, archived persistent entries in a transaction's read-write footprint are restored automatically (you re-pay the storage rent), as long as the transaction also marks them for restore. Simulation does that for you, so the CLI and SDKs handle it; a hand-built transaction that leaves the mark out fails. Temporary entries have no such path — expired means deleted.
 
 Contract code should still never assume an entry it wrote is present later: use `get(...).unwrap_or(default)` or `has()` checks in flows where absence is meaningful.
 
 ### Typed storage keys
 
-Always use a `#[contracttype]` enum for keys — it centralizes the schema, prevents collisions, and adding variants is the forward-compatible way to grow storage:
+Always use a `#[contracttype]` enum for keys — it centralizes the schema, and adding variants is the forward-compatible way to grow storage. Use **one key enum per contract**: a key is stored as the variant's name and fields, without the enum's name, so `Owner` or `Balance(Address)` in two different enums is the same entry:
 
 ```rust
 #[contracttype]
@@ -301,13 +301,13 @@ token.transfer(&from, &to, &amount);                      // approve, transfer_f
 
 let sac = StellarAssetClient::new(&env, &sac_addr);       // SAC admin surface:
 sac.mint(&to, &amount);                                   // mint, clawback, set_admin,
-                                                          // set_authorized, trust (p26+)
+                                                          // set_authorized
 ```
 
 What to internalize:
 
 - Amounts are `i128`; reject negatives explicitly. `transfer`'s destination is a `MuxedAddress`, letting exchanges attach sub-account IDs; pass an `&Address` directly (`&to`), never `&to.into()`, which fails to compile (E0283).
-- Auth pattern: `transfer`/`approve`/`burn` auth `from`; `transfer_from`/`burn_from` auth the `spender` (the allowance pre-authorized the `from` side). Reads need no auth. `mint`/`clawback`/`set_admin`/`set_authorized`/`trust` are SAC/admin surface, not SEP-41.
+- Auth pattern: `transfer`/`approve`/`burn` auth `from`; `transfer_from`/`burn_from` auth the `spender` (the allowance pre-authorized the `from` side). Reads need no auth. `mint`/`clawback`/`set_admin`/`set_authorized` are SAC/admin surface, not SEP-41. The SAC's `trust` isn't SEP-41 either, but it needs the holder's authorization, not the admin's.
 - **Allowances expire**: `approve(from, spender, amount, expiration_ledger)`. Convention is temporary storage keyed `(from, spender)` with TTL matching the expiration. Re-approving overwrites — the classic race applies (spender can front-run an allowance reduction and spend old + new); mitigate by approving to 0 first or using exact-amount auth instead of standing allowances.
 - **SAC carries classic-asset semantics into contracts**: account (`G...`) balances live in trustlines (missing or unauthorized trustline → transfer fails; 64-bit balance cap), contract (`C...`) balances live in contract storage (full i128). Issuer flags apply — `AUTH_REQUIRED`, freezes via `AUTH_REVOCABLE`, clawback. Transfers to the issuer burn; from the issuer mint. A protocol that accepts arbitrary token addresses must survive all of this — see [security.md](security.md) for the token-consumer review checklist.
 - Emit the standard token event shapes exactly — wallets and indexers depend on them (`soroban-token-sdk` ships these as ready-made `#[contractevent]` structs):
@@ -343,7 +343,7 @@ pub fn upgrade(env: Env, new_wasm_hash: BytesN<32>) {
 
 - Upload the new WASM first (`stellar contract upload`), pass its hash here. The contract address and all storage survive; only the executable changes. `__constructor` does not re-run.
 - `update_current_contract` takes a `ContractExecutable` since `soroban-sdk` 28 (CAP-85). The older `update_current_contract_wasm(hash)` still works but is deprecated.
-- **Storage schema is your problem.** New code reading an old key with a changed `#[contracttype]` shape fails to decode. Patterns: store a schema version and branch on it; add enum variants rather than reshaping existing ones; ship an idempotent, admin-gated `migrate` entrypoint enforcing `new_version > current_version`.
+- **Storage schema is your problem.** New code can fail to decode an old value whose `#[contracttype]` shape changed. Since `soroban-sdk` 28, a struct field added as an `Option` reads as `None` and a removed field is ignored; other changes, such as adding a required field, still fail. Patterns: store a schema version and branch on it; add enum variants rather than reshaping existing ones; ship an idempotent, admin-gated `migrate` entrypoint enforcing `new_version > current_version`.
 - SEP-0049 standardizes upgradeable-contract interfaces; OpenZeppelin's [stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts) ships audited implementations.
 
 ## Factories
@@ -367,7 +367,7 @@ impl Factory {
 ```
 
 - `deploy_contract` replaces the deprecated `deploy_v2` since `soroban-sdk` 28.
-- Addresses are deterministic per (deployer, salt) — `deployed_address()` computes one without deploying; derive salts intentionally.
+- Addresses are deterministic per (network, deployer, salt), so the same deployer and salt give a different address on testnet and mainnet — `deployed_address()` computes one without deploying; derive salts intentionally.
 - Authorize who may deploy; emit an event per deployment so instances are indexable.
 - Keep factory logic separate from instance business logic.
 
@@ -390,12 +390,12 @@ Worked examples: [soroban-examples](https://github.com/stellar/soroban-examples)
 
 Contract transactions pay an inclusion fee (classic surge-priced mechanic) plus a resource fee based on declared consumption: CPU instructions, ledger reads/writes (entries and bytes), transaction size, events size, and rent. Rent/events are refundable if unused; instructions and I/O are charged as declared — so submitters simulate first to size the declaration, and a transaction that exceeds its declaration fails. If actual state diverges from simulation (concurrent writes), costs can shift — leave headroom.
 
-Current mainnet per-transaction ceilings (network-configured, change by validator vote — check the live values on [Stellar Lab's Network Limits page](https://lab.stellar.org/network-limits) or with `stellar network settings --network mainnet`):
+Current mainnet per-transaction ceilings (network-configured, change by validator vote — check the live values on [Stellar Lab's Network Limits page](https://lab.stellar.org/network-limits) or with `stellar network settings --rpc-url <mainnet RPC URL> --network-passphrase "Public Global Stellar Network ; September 2015"` (the CLI has no built-in mainnet RPC, so `--network mainnet` fails until you configure one)):
 
 | Resource | Limit |
 |---|---|
 | CPU instructions | 400M |
-| Memory | 40 MB |
+| Memory | 40 MiB |
 | Footprint entries (read-only + read-write) | 400 |
 | Disk-read entries / written entries | 200 / 200 |
 | Disk-read bytes / written bytes | 200 KB / ~129 KB |
@@ -413,7 +413,7 @@ Optimization rules that actually move the needle:
 - Reduce cross-contract calls in hot paths; each is full invocation overhead
 - Use events instead of storage for data that only needs off-chain visibility
 - Crypto verifications are the expensive primitive in `__check_auth` — bound signature counts
-- Profile before optimizing: `stellar contract invoke ... --send=no` reports instructions, I/O, and fees without submitting
+- Profile before optimizing: simulate the call and decode the resources it declares ([command](testing.md#resource-profiling)). `stellar contract invoke ... --send=no` prints only the return value and events
 
 ## Contract size
 
@@ -446,7 +446,7 @@ Rows are keyed by the text the CLI or the compiler actually prints — search th
 | `alias 'x' is already referencing contract 'C…' on network '…'` | `stellar contract alias add` won't rebind an alias that points somewhere else | Pass `--overwrite`, or pick another alias — note `stellar contract deploy --alias` always overwrites without asking |
 | `Unable to fund account alice on …`, **and the command still exits 0** | Friendbot request failed. The key *was* saved; the account was never created, so the next command fails on a nonexistent account | Retry against the network the error names — `stellar keys fund alice --network testnet` — which exits non-zero and prints the real cause (`funding failed: …`). Friendbot only exists on testnet/futurenet/local — on mainnet, fund from an already-funded account |
 | `invalid argument format` on invoke | Wrong CLI arg syntax | Plain strings for addresses; JSON for complex types |
-| `transaction simulation failed` | Contract tx not simulated/assembled | Simulate, then `assembleTransaction` before signing |
+| `transaction simulation failed: HostError: ...` | Simulation ran and the call itself failed | Fix the host error after the colon; rerun the CLI command with `-v` to see the diagnostic events |
 | Auth fails only in cross-contract flows | Signed auth tree doesn't match actual call path | Rebuild the tree from simulation; re-auth at each layer (see [Authorization](#authorization)) |
 | `tx_bad_auth` | Wrong network passphrase or signer | Match passphrase to network; check signing identity |
 | `tx_bad_seq` | Stale sequence number | Reload the account before building the tx |

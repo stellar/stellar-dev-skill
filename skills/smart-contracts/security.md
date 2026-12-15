@@ -98,7 +98,7 @@ Also validate sign and range on inputs — `i128` amounts can be negative, and `
 
 ### 6. Storage key collisions
 
-Untyped keys can silently overwrite unrelated data. Always use a `#[contracttype]` key enum — see [development.md](development.md#typed-storage-keys).
+Untyped keys can silently overwrite unrelated data. Always use a `#[contracttype]` key enum, and only one per contract: two enums with a variant of the same name and fields write the same entry — see [development.md](development.md#typed-storage-keys).
 
 ### 7. Check-then-act races
 
@@ -206,7 +206,7 @@ Any contract that takes a token address must assume it may be native XLM's SAC, 
 - [ ] External contract calls validated/allowlisted; return values sanity-checked
 - [ ] Arithmetic checked; input signs and ranges validated
 - [ ] Caller-supplied bytes length-checked before `slice` or `copy_into_slice`; structured input typed with `#[contracttype]`, not decoded with `from_xdr`
-- [ ] Storage keys typed and collision-free
+- [ ] Storage keys typed and collision-free (no variant name shared between key enums)
 - [ ] Critical TTLs extended proactively; no TTL-as-security assumptions
 - [ ] Loops and footprints bounded on attacker-shaped input
 - [ ] Events emitted for auditable state changes (and error codes never renumbered)

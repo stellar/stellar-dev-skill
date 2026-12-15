@@ -57,7 +57,7 @@ Stellar provides two API paradigms:
 | Mainnet | Provider-specific endpoint (see [RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers)) |
 | Testnet | `https://soroban-testnet.stellar.org` |
 | Futurenet | `https://rpc-futurenet.stellar.org` |
-| Local | `http://localhost:8000/soroban/rpc` |
+| Local | `http://localhost:8000/rpc` |
 
 ### Setup
 
@@ -340,7 +340,7 @@ const configs: Record<string, () => NetworkConfig> = {
     friendbotUrl: "https://friendbot.stellar.org",
   }),
   local: () => ({
-    rpcUrl: "http://localhost:8000/soroban/rpc",
+    rpcUrl: "http://localhost:8000/rpc",
     horizonUrl: "http://localhost:8000",
     networkPassphrase: "Standalone Network ; February 2017",
     friendbotUrl: "http://localhost:8000/friendbot",

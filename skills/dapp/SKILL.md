@@ -455,6 +455,13 @@ async function submitSorobanTransaction(signedXdr: string) {
     };
   }
 
+  // NOT_FOUND: polling gave up, but the transaction may still be applied.
+  // Keep polling this hash until the transaction's time bounds pass. Don't
+  // rebuild before then, or both transactions could go through.
+  if (getResponse.status === "NOT_FOUND") {
+    throw new Error(`Result unknown, keep polling: ${response.hash}`);
+  }
+
   throw new Error(`Transaction failed: ${getResponse.status}`);
 }
 
