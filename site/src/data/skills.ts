@@ -554,6 +554,14 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
     copyValue:
       "https://raw.githubusercontent.com/yssoft-gif/relay-agent-client/c4bae7df04dbe99b23b1b071b4ef0ad0a7b65584/SKILL.md",
   },
+  {
+    title: "Kanatoko",
+    description:
+      "Test your own Soroban contract against captured Stellar mainnet state. Run a local Wasm build against Soroswap, advance ledger time, and replay the same swap offline in a Rust test.",
+    pathLabel: "roman-karpovich/kanatoko-integrator-demo",
+    copyValue:
+      "https://raw.githubusercontent.com/roman-karpovich/kanatoko-integrator-demo/main/skills/kanatoko/SKILL.md",
+  },
 ] as const;
 
 /** `ECOSYSTEM_CARD_SOURCES` sorted by title, case-insensitive. */
