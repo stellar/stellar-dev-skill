@@ -286,10 +286,10 @@ Cloud execution environment for blockchain data processing.
 
 #### Stellar Prices API
 REST API with USD and XLM prices for assets traded on SDEX and Soroban AMMs, by Rumble Fish.
-- **Website**: https://sorobanscan.rumblefish.dev/prices-api/
-- **Docs**: https://sorobanscan.rumblefish.dev/prices-api/docs
+- **Website**: https://sorobanscan.com/api/prices-api/
+- **Docs**: https://sorobanscan.com/api/quick-start/prices
 - **Use Case**: Current prices, OHLCV candles, batch price lookups
-- **Features**: 24h cross-venue VWAP (SDEX, Soroswap, Aquarius, Phoenix, SushiSwap), Reflector oracle readings, free API key via Discord
+- **Features**: 24h cross-venue VWAP (SDEX, Soroswap, Aquarius, Phoenix, SushiSwap), Reflector oracle readings, free API key via Discord, or pay per request with no key through x402 (testnet preview)
 
 ### Contract Libraries
 
@@ -464,6 +464,11 @@ Developer tools and transaction builder.
 #### StellarChain
 Alternative explorer with contract support.
 - **Website**: https://stellarchain.io
+
+#### SorobanScan
+Soroban-first explorer with decoded contract calls, events and invocation trees, by Rumble Fish.
+- **Website**: https://sorobanscan.com
+- **Features**: Decoded transactions, invocation trees, contract events and interfaces; an API bought per request with no key through x402, 0.001 USDC a request (testnet preview)
 
 ### Disbursements
 
