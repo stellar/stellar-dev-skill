@@ -6,7 +6,7 @@ The Stellar SDKs, the Stellar CLI and most wallets don't create ML-DSA keys or s
 
 ## Pick a library
 
-Each of these signs pure ML-DSA with an empty context by default, which is what the [ML-DSA Account example](smart-accounts.md#the-minimal-account-one-ml-dsa-65-key) expects:
+Each of these signs pure ML-DSA with an empty context by default, which is what the [ML-DSA Account example](contract-accounts.md#the-minimal-account-one-ml-dsa-65-key) expects:
 
 | Language | Library | ML-DSA-65 entry point |
 |---|---|---|
@@ -43,7 +43,7 @@ The flow for a contract account has four steps. The one people skip is the secon
 3. **Simulate again** with the signed entries, in enforcing mode. Only this simulation runs `__check_auth`, so only it meters the ML-DSA verification.
 4. **Assemble** the transaction with the second simulation's resources, sign the envelope with the fee payer, and send it.
 
-This is a complete transfer of XLM out of an ML-DSA-65 contract account built from the [ML-DSA Account example](smart-accounts.md#the-minimal-account-one-ml-dsa-65-key), with `@stellar/stellar-sdk` 17 and `@noble/post-quantum`:
+This is a complete transfer of XLM out of an ML-DSA-65 contract account built from the [ML-DSA Account example](contract-accounts.md#the-minimal-account-one-ml-dsa-65-key), with `@stellar/stellar-sdk` 17 and `@noble/post-quantum`:
 
 ```ts
 import {
@@ -135,7 +135,7 @@ Why it's written this way:
 
 - **Don't hash the preimage yourself.** Since CAP-71, simulation returns `SOROBAN_CREDENTIALS_ADDRESS_V2` entries by default, and their payload uses a different preimage (`ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS`) from legacy entries. A signer that builds the legacy preimage by hand produces signatures the network rejects with `Error(Auth, InvalidAction)`. Older examples also break in another way: `@stellar/stellar-sdk` 17 exposes XDR fields as properties (`entry.credentials.type`), so SDK 16 method calls such as `entry.credentials()` throw. `authorizeEntry` reads the entry and hands the callback the right 32 bytes (the second callback argument and `signatureScVal` need `@stellar/stellar-sdk` 16.2.0 or later; `inspectAuthEntry` needs 17.0.0).
 - **Sign only your account's entries.** A transaction can carry entries for other addresses too. `authorizeEntry` already leaves source-account entries alone; the `inspectAuthEntry` check keeps the ML-DSA key off everyone else's.
-- **The signature `ScVal` is whatever the account's `__check_auth` decodes.** For the ML-DSA Account example that is the 3309 bytes as `Bytes`. A multi-signer account usually wants a map or vector; an OpenZeppelin smart account wants an `AuthPayload` and signs a different digest (see [smart-accounts.md](smart-accounts.md#signing-from-a-client)).
+- **The signature `ScVal` is whatever the account's `__check_auth` decodes.** For the ML-DSA Account example that is the 3309 bytes as `Bytes`. A multi-signer account usually wants a map or vector; an OpenZeppelin smart account wants an `AuthPayload` and signs a different digest (see [contract-accounts.md](contract-accounts.md#signing-from-a-client)).
 - **The resources come from the enforcing simulation.** If you submit with the first simulation's resources, the network runs the ML-DSA verification the simulation never measured, and the transaction fails with `INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED` even though the signature is valid. The fee is still charged. On testnet, the same XLM transfer reserved 0.54 M CPU instructions in the first simulation and 3.44 M in the enforcing one.
 - **A bad signature fails the enforcing simulation, before any fee.** A wrong key, payload or context fails it with `Error(Auth, InvalidAction)`: the host turns the trap inside `__check_auth` into a failed authorization. (Unit tests that call `try_invoke_contract_check_auth` see the inner `Error(Crypto, InvalidInput)` instead.)
 - **Check locally first when debugging.** `ml_dsa65.verify(signature, payload, publicKey, { context: CONTEXT })` returns `false` for a context or key mismatch without a network round trip.
