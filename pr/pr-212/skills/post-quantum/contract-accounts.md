@@ -27,7 +27,7 @@ If the wallet was created with Smart Account Kit, it is an OpenZeppelin smart ac
 
 ## OpenZeppelin smart accounts
 
-Everything in this part assumes `stellar-accounts` **v0.8.0 or later**. Earlier versions sign a different digest and have no `auth_digest`.
+Everything in this part assumes `stellar-accounts` **v0.8.0 or later**. Earlier versions sign a different digest and have no `auth_digest` view.
 
 ### How the account holds an ML-DSA key
 
@@ -63,7 +63,7 @@ Perch and the demo take exactly the 32-byte `sha256(public_key)` as `key_data`. 
 Two traps that lock accounts or silently weaken them:
 
 - **Don't remove the last rule that can manage the account.** Adding, changing and removing rules, signers and policies is authorized by the account itself, through a `Default` rule or a `CallContract` rule for the account's own address. The library doesn't stop you from removing the last one, or from letting it expire. Before removing an old rule, make sure a non-expiring rule like that includes the ML-DSA signer. Otherwise nothing can ever change the account again.
-- **Threshold policies don't follow new signers.** Adding a signer to a rule with no policies makes it required at once. Adding it to a rule with a threshold policy doesn't raise the threshold: a 2-of-2 rule quietly becomes 2-of-3, and the ML-DSA signature isn't required at all. Update the threshold in the same transaction as the signer.
+- **Threshold policies don't follow new signers.** Adding a signer to a rule with no policies makes it required at once. Adding it to a rule with a threshold policy doesn't raise the threshold: a 2-of-2 rule quietly becomes 2-of-3, and the ML-DSA signature isn't required at all. Raise the threshold right after you add the signer. That is a second transaction, because the threshold lives in the policy contract, and the rule doesn't require ML-DSA until it lands.
 
 The [ML-DSA smart account demo](https://github.com/brunomlr/mldsa-smart-account-demo) runs this flow on testnet against an unmodified OpenZeppelin smart account (`v0.9.0-rc.1`), including a hybrid rule and adding a signer to an existing account.
 
@@ -296,9 +296,9 @@ An account that's already in use can add ML-DSA and keep its `C...` address, bal
 
 #### Worked example: Crossmint v2 to v3
 
-Crossmint released [v3.0.0](https://github.com/crossmint/stellar-smart-account/releases/tag/v3.0.0) on December 14, 2026, adding ML-DSA-65 and ML-DSA-87 signer types ([PR #141](https://github.com/crossmint/stellar-smart-account/pull/141)). A v2 account upgrades by calling `upgrade()` and then `migrate(V2ToV3)`, keeping its address. One caveat from the pull request: a v2 signer that uses an `ExternalValidatorPolicy` doesn't decode after the upgrade, so the migration assumes no account uses that policy. On December 17, 2026, MoneyGram completed a post-quantum signed transaction on Stellar Mainnet with a Crossmint wallet ([Crossmint announcement](https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram)). Some Stellar docs pages written before the release still say v3 is unreleased.
+Crossmint released [v3.0.0](https://github.com/crossmint/stellar-smart-account/releases/tag/v3.0.0) on December 14, 2026, adding ML-DSA-65 and ML-DSA-87 signer types ([PR #141](https://github.com/crossmint/stellar-smart-account/pull/141)). A v2 account upgrades by calling `upgrade()` and then `migrate(V2ToV3)`, keeping its address. One caveat from the release notes: a v2 signer that uses an `ExternalValidatorPolicy` can still be revoked and updated after the upgrade, but it can't authorize anything until `update_signer` replaces the policy. On December 17, 2026, MoneyGram completed a post-quantum signed transaction on Stellar Mainnet with a Crossmint wallet ([Crossmint announcement](https://www.crossmint.com/announcement/post-quantum-signers-stellar-moneygram)). Stellar docs pages written before the release may still say v3 is unreleased.
 
-Crossmint's own measurements, on the SDK 30 test host with Mainnet network settings. Use them as a reference point and measure your own account by simulating signed transactions:
+Crossmint's own measurements from that pull request, on the SDK 30 test host with Mainnet network settings. They predate the review fixes that went into v3.0.0. Use them as a reference point and measure your own account by simulating signed transactions:
 
 | Signer | `__check_auth` CPU instructions | Stored signer entry | Cost to add a signer |
 |---|---|---|---|
