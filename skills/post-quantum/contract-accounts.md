@@ -259,8 +259,8 @@ A test that calls an account function with no authorization at all (for example 
 ### Build and deploy
 
 ```sh
+# in a soroban-examples checkout, run this inside ml_dsa_account/ (each example is its own crate)
 stellar contract build
-# inside the soroban-examples workspace, add --package soroban-ml-dsa-account-contract
 
 stellar contract deploy \
   --wasm target/wasm32v1-none/release/soroban_ml_dsa_account_contract.wasm \

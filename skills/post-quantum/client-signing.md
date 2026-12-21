@@ -166,5 +166,6 @@ The FIPS 204 context (0 to 255 bytes) is part of every signature. There is no St
 | Post-quantum Stellar tour ([kalepail/pq-wallet-tour](https://github.com/kalepail/pq-wallet-tour)) | ML-DSA-65 | `stellar-pq-account:v1` |
 | Nido and the ML-DSA smart account demo | ML-DSA-65 | `nido-mldsa-v1` |
 | Manatee Wallet (raw ML-DSA signers) | ML-DSA-44, ML-DSA-65, ML-DSA-87 | `manatee-wallet/v1` |
+| A Mainnet contract found in [Discussion #2091](https://github.com/orgs/stellar/discussions/2091) (project not named) | not stated | `steq/v1` |
 
 Signatures made for one of these don't verify against another. An empty context is safe for Soroban authorization because the payload already binds the network, nonce, expiration and invocation; an application-specific context adds separation against the same key signing the same bytes elsewhere. Whatever you choose, publish it with the key and signature formats so other wallets can sign for the account. [Discussion #2091](https://github.com/orgs/stellar/discussions/2091) proposes one standard context for Soroban authorization signatures.
