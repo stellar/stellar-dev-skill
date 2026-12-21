@@ -450,6 +450,14 @@ SDF-maintained platform for building SEP-compliant anchors.
 - **Docs**: https://developers.stellar.org/docs/learn/fundamentals/anchors
 - **GitHub**: https://github.com/stellar/java-stellar-anchor-sdk
 
+#### TroqPay
+Global account for people and businesses, with balances in USDC on Stellar. Every account has its own Stellar address, so any Stellar app, wallet or exchange can send it USDC with no API key. Account holders add Brazilian reais by Pix and Mexican pesos by SPEI from accounts in their name, and the money arrives as USDC. The TroqPay API and TypeScript SDK pay out to bank accounts (Pix, SPEI, ACH, wire, SWIFT, SEPA) and to Stellar wallets. In production, the account owner approves each payout in the TroqPay app.
+- **Website**: https://troqpay.com
+- **Docs**: https://docs.troqpay.com
+- **SDK**: https://github.com/troqpay/sdk (`npm install @troqpay/sdk`)
+- **Testnet**: sandbox on Stellar testnet, see https://docs.troqpay.com/guides/quickstart
+- **Use Case**: USDC on-ramp from BRL and MXN, USDC off-ramp to local bank accounts, supplier and team payouts
+
 ### Block Explorers
 
 #### StellarExpert
@@ -555,6 +563,7 @@ Notable teams shipping production-level code on Stellar. For a broader directory
 | **Ultra Stellar** | [ultrastellar.com](https://ultrastellar.com) | [lobstrco](https://github.com/lobstrco) | [@Lobstrco](https://x.com/Lobstrco) | LOBSTR wallet, StellarExpert |
 | **Trustless Work** | [trustlesswork.com](https://www.trustlesswork.com) | [Trustless-Work](https://github.com/Trustless-Work) | [@TrustlessWork](https://x.com/TrustlessWork) | Escrow-as-a-Service platform |
 | **Boundless** | [boundlessfi.xyz](https://www.boundlessfi.xyz) | [boundlessfi](https://github.com/boundlessfi) | [@boundless_fi](https://x.com/boundless_fi) | Hackathon, bounty, grant, and crowdfunding platform |
+| **TroqPay** | [troqpay.com](https://troqpay.com) | [troqpay](https://github.com/troqpay) | [@troqpay](https://x.com/troqpay) | Global account API and TypeScript SDK: USDC on Stellar, payouts to local bank accounts |
 
 ## Project Directories
 
