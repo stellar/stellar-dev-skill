@@ -29,6 +29,7 @@ This file covers setup and the core workflow. The deep dives live alongside it �
 - Frontend/wallets that call your contract → `../dapp/SKILL.md`
 - Chain data queries (RPC/Horizon) → `../data/SKILL.md`
 - ZK verification (BLS12-381, Groth16, Circom/Noir/RISC Zero) → `../zk-proofs/SKILL.md`
+- Post-quantum ML-DSA signers in `__check_auth` (CAP-87) → `../post-quantum/SKILL.md`
 - SEP/CAP standards and ecosystem links → `../standards/SKILL.md`
 
 ## Versions

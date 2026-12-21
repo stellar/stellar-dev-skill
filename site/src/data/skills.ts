@@ -23,6 +23,7 @@ type FilterType =
   | "APIs"
   | "ZK"
   | "Cross-Chain"
+  | "Post-Quantum"
   | "Ecosystem";
 
 /**
@@ -38,6 +39,7 @@ export const FILTERS: readonly FilterType[] = [
   "APIs",
   "ZK",
   "Cross-Chain",
+  "Post-Quantum",
   "Ecosystem",
 ] as const;
 
@@ -135,6 +137,13 @@ export const SKILL_CARD_SOURCES: readonly SkillCardSource[] = [
     title: "Cross-Chain (CCTP, Axelar, LayerZero)",
     description:
       "Bridge native USDC with Circle CCTP and native USDT with USDT0, pass messages and tokens with Axelar GMP/ITS and LayerZero OApp/OFT, and route intent-based swaps with NEAR Intents.",
+  },
+  {
+    source: "skills/post-quantum/SKILL.md",
+    category: "Post-Quantum",
+    title: "Post-Quantum (ML-DSA)",
+    description:
+      "Add ML-DSA signers to contract accounts with the CAP-87 host functions, and plan G accounts for Stage 2 of the Quantum Preparedness Plan.",
   },
 ] as const;
 

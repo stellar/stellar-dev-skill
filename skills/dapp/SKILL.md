@@ -22,6 +22,7 @@ Client-side development with `@stellar/stellar-sdk`, wallet connection, signing,
 - Querying chain state via RPC / Horizon → `../data/SKILL.md`
 - Building paid APIs or agent payment clients → `../agentic-payments/SKILL.md`
 - SEPs the wallet/anchor flows depend on → `../standards/SKILL.md`
+- Post-quantum ML-DSA signers for smart accounts and passkey wallets → `../post-quantum/SKILL.md`
 
 ---
 
