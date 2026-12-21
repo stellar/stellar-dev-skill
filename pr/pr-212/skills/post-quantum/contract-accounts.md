@@ -42,7 +42,7 @@ A verifier implements the `Verifier` trait (`verify`, `canonicalize_key` and `ba
 
 ### Pick a verifier
 
-**OpenZeppelin doesn't ship an ML-DSA verifier.** A feature request is open ([OpenZeppelin/stellar-contracts#1014](https://github.com/OpenZeppelin/stellar-contracts/issues/1014)). Use a community verifier, or write one against the `Verifier` trait of the `stellar-accounts` version you build with. The community verifiers below are, as far as the Stellar docs know, unaudited: check each one's audit status and read its code before it guards real value.
+**OpenZeppelin doesn't ship an ML-DSA verifier.** A feature request is open ([OpenZeppelin/stellar-contracts#1014](https://github.com/OpenZeppelin/stellar-contracts/issues/1014)). Use a community verifier, or write your own. The released `stellar-accounts` crate (v0.8.0) builds on `soroban-sdk` 28 and `ml_dsa_65_verify` needs 30, so the community verifiers don't link it: each is a standalone contract on `soroban-sdk` 30 that exports the trait's three functions with the same names and argument order. Do the same. The community verifiers below are, as far as the Stellar docs know, unaudited: check each one's audit status and read its code before it guards real value.
 
 | Verifier | Parameter sets | Signature data | Context | Status |
 |---|---|---|---|---|
@@ -75,7 +75,7 @@ An OpenZeppelin smart account is authorized like any custom account: simulate, r
 - The entry's signature is an **`AuthPayload`**: the map of signers to signature data, plus `context_rule_ids`, one rule ID per authorization context.
 - The ML-DSA signature data has whatever shape the chosen verifier decodes (see the table above), signed with that verifier's context.
 
-[Smart Account Kit](https://github.com/stellar/smart-account-kit) implements this flow for passkey, Ed25519 and policy signers, but it doesn't create ML-DSA keys or signatures. For ML-DSA, add the signature data yourself or use a wallet that already does. The OpenZeppelin [`auth_entries` test module](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts/src/smart_account/test) and the [accounts README](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts#authorizing-from-a-client) are the reference for building the entry.
+[Smart Account Kit](https://github.com/stellar/smart-account-kit) implements this flow for passkey, Ed25519 and policy signers, but it doesn't create ML-DSA keys or signatures. For ML-DSA, add the signature data yourself or use a wallet that already does. The kit's `signAuthEntryWithSigners` helper accepts a custom `AuthDigestSigner`, so one that signs the digest with ML-DSA covers ordinary calls; the helper refuses changes to the account itself (signers, rules, policies, `upgrade`). The OpenZeppelin [`auth_entries` test module](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts/src/smart_account/test) and the [accounts README](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts#authorizing-from-a-client) are the reference for building the entry.
 
 ## Custom accounts
 
@@ -169,7 +169,7 @@ What to notice:
 
 - **`CustomAccountInterface`** makes the compiler check that `__check_auth` has the signature the host expects. `__check_auth` must not call `require_auth` on the contract's own address (infinite recursion).
 - **The signature type is the raw 3309 bytes.** The client puts exactly those bytes in the authorization entry as an `ScVal` of type `Bytes` (see [client-signing.md](client-signing.md)). A real account with several signers needs a richer type, such as a map or an enum per signer type.
-- **The message is the 32-byte `signature_payload`**, signed with pure ML-DSA (not HashML-DSA). An empty context is still safe here: the payload is the hash of the authorization entry's preimage, which already binds the network ID, a nonce, an expiration ledger and the invocation tree. A non-empty, application-specific context adds domain separation against the same key signing the same 32 bytes in another application; if you use one, it is a format decision that every signer must follow.
+- **The message is the 32-byte `signature_payload`**, signed with pure ML-DSA (not HashML-DSA). An empty context is still safe here: the payload is the hash of the authorization entry's preimage, which already binds the network ID, a nonce, an expiration ledger and the invocation tree. A V2 entry's payload also binds the account address. A legacy entry's payload doesn't, and the network still accepts legacy entries: if two accounts share a key and the call doesn't name the account, a legacy signature made for one also works for the other ([CAP-71-02](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0071-02.md)). Give each account its own key. A non-empty, application-specific context adds domain separation against the same key signing the same 32 bytes in another application; if you use one, it is a format decision that every signer must follow.
 - **Failure is a host error.** A wrong signature traps inside `ml_dsa_65_verify` with `Error(Crypto, InvalidInput)`, not with a contract error code. That is what `try_invoke_contract_check_auth` returns in tests. Simulation and the network report the failed authorization as `Error(Auth, InvalidAction)`.
 - **Other parameter sets** follow the same pattern with `ml_dsa_44_verify` (`BytesN<1312>`, `BytesN<2420>`) and `ml_dsa_87_verify` (`BytesN<2592>`, `BytesN<4627>`).
 
@@ -254,7 +254,7 @@ fn test_signature_with_non_empty_context() {
 
 Cover at least four cases, each as its own test with an exact `assert_eq!`: the owner's valid signature passes; a signature from another key, a signature over another payload, and a signature with another context each fail with `Error(Crypto, InvalidInput)`. The [full test file](https://github.com/stellar/soroban-examples/blob/main/ml_dsa_account/src/test.rs) has all four.
 
-A test that calls an account function with no authorization at all (for example an `upgrade` guarded by `env.current_contract_address().require_auth()`) gets a third code. With `soroban-sdk` 30, the `try_` client call returns `Error(Context, InvalidAction)`, not `Error(Auth, InvalidAction)` and not the `Error(Crypto, InvalidInput)` of a bad signature. Assert the code your test actually produces.
+A test that goes through a `try_` client call gets a third code. With `soroban-sdk` 30, every failed authorization there returns `Error(Context, InvalidAction)`: no authorization at all (for example an `upgrade` guarded by `env.current_contract_address().require_auth()`), a wrong key, or a wrong payload. It is not `Error(Auth, InvalidAction)` and not the `Error(Crypto, InvalidInput)` that `try_invoke_contract_check_auth` returns. Assert the code your test actually produces.
 
 ### Build and deploy
 
