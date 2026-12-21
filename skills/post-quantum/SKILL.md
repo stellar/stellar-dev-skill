@@ -1,6 +1,6 @@
 ---
 name: post-quantum
-description: Post-quantum (quantum-resistant) signatures on Stellar. Entry point with the Quantum Preparedness Plan status (what works for C contract accounts today, what waits for G classic accounts), the CAP-87 ML-DSA host functions, and the pitfalls that make an ML-DSA signer bypassable, routing to contract-accounts.md (custom __check_auth with ML-DSA, tests, upgrading a deployed account), smart-accounts.md (ML-DSA verifier signers on OpenZeppelin smart accounts, Crossmint, Nido, Manatee) and client-signing.md (key generation, signing auth entries, re-simulation, key custody, context strings). Use when making a Stellar wallet, smart account, exchange, custodian or issuer quantum-safe, adding ML-DSA (FIPS 204, Dilithium) signers, calling ml_dsa_65_verify or verify_sig_ml_dsa_*, or asking whether Stellar or G addresses are quantum safe, about Protocol 30 (CAP-87), or about the Stage 2 upgrade for classic accounts.
+description: Post-quantum (quantum-resistant) signatures on Stellar. Entry point with the Quantum Preparedness Plan status (what works for C contract accounts today, what waits for G classic accounts), the CAP-87 ML-DSA host functions, and the pitfalls that make an ML-DSA signer bypassable, routing to smart-accounts.md (ML-DSA signers on OpenZeppelin smart accounts and in a custom __check_auth, tests, upgrading a deployed account, Crossmint, Nido, Manatee) and client-signing.md (key generation, signing auth entries, re-simulation, key custody, context strings). Use when making a Stellar wallet, smart account, exchange, custodian or issuer quantum-safe, adding ML-DSA (FIPS 204, Dilithium) signers, calling ml_dsa_65_verify or verify_sig_ml_dsa_*, or asking whether Stellar or G addresses are quantum safe, about Protocol 30 (CAP-87), or about the Stage 2 upgrade for classic accounts.
 user-invocable: true
 argument-hint: "[post-quantum task]"
 ---
@@ -37,8 +37,8 @@ The answer depends on the kind of account, not the kind of business.
 
 | The user wants to | Read |
 |---|---|
-| Write their own account contract that verifies ML-DSA in `__check_auth`, test it, deploy it, or add ML-DSA to an already deployed custom account by upgrading it in place (Crossmint's v3 upgrade is the worked example) | [contract-accounts.md](contract-accounts.md) |
-| Add an ML-DSA signer to an OpenZeppelin smart account (Smart Account Kit wallets included), pick or write a verifier contract, or compare Nido, Manatee and other ML-DSA wallets | [smart-accounts.md](smart-accounts.md) |
+| Write their own account contract that verifies ML-DSA in `__check_auth`, test it, deploy it, or add ML-DSA to an already deployed custom account by upgrading it in place (Crossmint's v3 upgrade is the worked example) | [smart-accounts.md, Custom accounts](smart-accounts.md#custom-accounts) |
+| Add an ML-DSA signer to an OpenZeppelin smart account (Smart Account Kit wallets included), pick or write a verifier contract, or compare Nido, Manatee and other ML-DSA wallets | [smart-accounts.md, OpenZeppelin smart accounts](smart-accounts.md#openzeppelin-smart-accounts) |
 | Generate ML-DSA keys, sign a Soroban authorization entry from a client, fix a transaction that fails only after signing, plan key custody and recovery, or choose a context string | [client-signing.md](client-signing.md) |
 
 ## The CAP-87 host functions

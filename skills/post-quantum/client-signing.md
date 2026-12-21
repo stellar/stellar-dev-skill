@@ -6,7 +6,7 @@ The Stellar SDKs, the Stellar CLI and most wallets don't create ML-DSA keys or s
 
 ## Pick a library
 
-Each of these signs pure ML-DSA with an empty context by default, which is what the [ML-DSA Account example](contract-accounts.md) expects:
+Each of these signs pure ML-DSA with an empty context by default, which is what the [ML-DSA Account example](smart-accounts.md#the-minimal-account-one-ml-dsa-65-key) expects:
 
 | Language | Library | ML-DSA-65 entry point |
 |---|---|---|
@@ -43,7 +43,7 @@ The flow for a contract account has four steps. The one people skip is the secon
 3. **Simulate again** with the signed entries, in enforcing mode. Only this simulation runs `__check_auth`, so only it meters the ML-DSA verification.
 4. **Assemble** the transaction with the second simulation's resources, sign the envelope with the fee payer, and send it.
 
-This is a complete transfer of XLM out of an ML-DSA-65 contract account built from the [ML-DSA Account example](contract-accounts.md), with `@stellar/stellar-sdk` 17 and `@noble/post-quantum`:
+This is a complete transfer of XLM out of an ML-DSA-65 contract account built from the [ML-DSA Account example](smart-accounts.md#the-minimal-account-one-ml-dsa-65-key), with `@stellar/stellar-sdk` 17 and `@noble/post-quantum`:
 
 ```ts
 import {
