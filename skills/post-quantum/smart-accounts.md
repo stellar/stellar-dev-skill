@@ -4,6 +4,22 @@ Adding a post-quantum signer to an [OpenZeppelin smart account](https://github.c
 
 Everything here assumes `stellar-accounts` **v0.8.0 or later**. Earlier versions sign a different digest and have no `auth_digest`.
 
+## How this differs from a custom account
+
+Both are `C...` contract accounts, and in both the transaction envelope still signs with Ed25519. What changes is where ML-DSA plugs in:
+
+| | OpenZeppelin smart account (this file) | Custom account ([contract-accounts.md](contract-accounts.md)) |
+|---|---|---|
+| Account code | Unchanged. ML-DSA arrives as a new signer. | You write `__check_auth`, or upgrade it in place. |
+| Who calls `ml_dsa_*_verify` | A separate verifier contract | The account itself |
+| What the ML-DSA key signs | The auth digest: `sha256` of the `AuthDigestPreimage` XDR | The host's 32-byte `signature_payload` |
+| What the account stores | `sha256(public_key)` as `key_data` (256-byte cap). The full key travels with each signature. | Your choice: the full key, or a hash with the key in each signature |
+| When ML-DSA is required | Context rules and policies | Your own account logic |
+| Signature in the auth entry | An `AuthPayload`: the signer map plus `context_rule_ids` | Whatever your `Signature` type decodes |
+| Examples | Manatee Wallet, the ML-DSA smart account demo | The `ml_dsa_account` example, Crossmint |
+
+If the wallet was created with Smart Account Kit, it is an OpenZeppelin smart account: stay in this file.
+
 ## How the account holds an ML-DSA key
 
 OpenZeppelin smart accounts hand signature checks to **verifier contracts**. A signer is the pair `Signer::External(verifier_address, key_data)`. Signers are grouped into **context rules**, and each rule decides which signers and policies an action needs. Adding ML-DSA means adding an `External` signer that points to an ML-DSA verifier. The account's code doesn't change.
