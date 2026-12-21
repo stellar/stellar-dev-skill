@@ -1,6 +1,6 @@
-# ML-DSA Signers on Smart Accounts
+# ML-DSA Signers on Contract Accounts
 
-Adding a post-quantum signer to a `C...` contract account. ML-DSA plugs into two kinds of account in different places: an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts) (`stellar-accounts`, the account [Smart Account Kit](https://github.com/stellar/smart-account-kit) deploys) takes it as a new signer without new account code, and a custom account verifies it in its own `__check_auth`. This file covers both, and the wallets that already ship ML-DSA. Companion to [SKILL.md](SKILL.md).
+Adding a post-quantum signer to a contract account (`C...`), an account implemented as a smart contract. ML-DSA plugs into two kinds of contract account in different places: an [OpenZeppelin smart account](https://github.com/OpenZeppelin/stellar-contracts/tree/v0.8.0/packages/accounts) (`stellar-accounts`, the account [Smart Account Kit](https://github.com/stellar/smart-account-kit) deploys) takes it as a new signer without new account code, and a custom account verifies it in its own `__check_auth`. This file covers both, and the wallets that already ship ML-DSA. Companion to [SKILL.md](SKILL.md).
 
 - [How the two kinds differ](#how-the-two-kinds-differ)
 - [OpenZeppelin smart accounts](#openzeppelin-smart-accounts): how the account holds the key, verifiers, adding the signer, client signing
