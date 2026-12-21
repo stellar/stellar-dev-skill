@@ -562,6 +562,14 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
     copyValue:
       "https://raw.githubusercontent.com/roman-karpovich/kanatoko-integrator-demo/main/skills/kanatoko/SKILL.md",
   },
+  {
+    title: "LumenWipe",
+    description:
+      "Close a Stellar account and recover its locked XLM reserves through the LumenWipe API. Plans the close, fetches unsigned transactions round by round, verifies each with @lumenwipe/verify before signing locally, and submits.",
+    pathLabel: "LumenWipe/lumenwipe",
+    copyValue:
+      "https://www.lumenwipe.com/.well-known/agent-skills/close-stellar-account/SKILL.md",
+  },
 ] as const;
 
 /** `ECOSYSTEM_CARD_SOURCES` sorted by title, case-insensitive. */
