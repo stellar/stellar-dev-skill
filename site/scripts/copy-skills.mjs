@@ -100,7 +100,29 @@ const isFresh = (source) => {
   return newestMtimeInDir(destDir) >= newestMtimeInDir(srcDir);
 };
 
+// Copies each renamed skill to its old path (see the header comment).
+// Returns the aliases whose new directory is missing from public/.
+const legacyDirs = JSON.parse(readFileSync(LEGACY_DIRS_FILE, "utf8"));
+const copyLegacyAliases = () => {
+  const missingTargets = [];
+  for (const [oldDir, newDir] of Object.entries(legacyDirs)) {
+    const src = join(PUBLIC_SKILLS_DIR, newDir);
+    const dest = join(PUBLIC_SKILLS_DIR, oldDir);
+    rmSync(dest, { recursive: true, force: true });
+    if (!existsSync(src)) {
+      missingTargets.push(
+        `skills/${newDir}/ (for the alias skills/${oldDir}/)`,
+      );
+      continue;
+    }
+    cpSync(src, dest, { recursive: true, dereference: false });
+  }
+  return missingTargets;
+};
+
 if (cached && sources.every(isFresh)) {
+  // The aliases are cheap copies, so refresh them on every cached start.
+  copyLegacyAliases();
   console.log(
     `[copy-skills] cached (${sources.length} files) — run \`pnpm sync:skills\` to refresh`,
   );
@@ -126,22 +148,8 @@ for (const source of sources) {
   cpSync(dirname(src), dirname(dest), { recursive: true, dereference: false });
 }
 
-// Serve each renamed skill at its old path too (see the header comment).
-const legacyDirs = JSON.parse(readFileSync(LEGACY_DIRS_FILE, "utf8"));
-let aliased = 0;
-const missingAliases = [];
-for (const [oldDir, newDir] of Object.entries(legacyDirs)) {
-  const src = join(PUBLIC_SKILLS_DIR, newDir);
-  if (!existsSync(src)) {
-    missingAliases.push(`skills/${newDir}/ (legacy alias for skills/${oldDir}/)`);
-    continue;
-  }
-  cpSync(src, join(PUBLIC_SKILLS_DIR, oldDir), {
-    recursive: true,
-    dereference: false,
-  });
-  aliased++;
-}
+const missingAliases = copyLegacyAliases();
+const aliased = Object.keys(legacyDirs).length - missingAliases.length;
 
 // Apache-2.0 attribution alongside the content.
 const upstreamLicense = join(REPO_ROOT, "LICENSE");
@@ -152,9 +160,21 @@ if (existsSync(upstreamLicense)) {
   });
 }
 
-if (missing.length + missingAliases.length > 0) {
-  const lines = [...missing, ...missingAliases].map((s) => `  ${s}`).join("\n");
-  const msg = `[copy-skills] ${missing.length + missingAliases.length} advertised source(s) missing under ${UPSTREAM_SKILLS_DIR}:\n${lines}`;
+const problems = [];
+if (missing.length > 0) {
+  const lines = missing.map((s) => `  ${s}`).join("\n");
+  problems.push(
+    `[copy-skills] ${missing.length} advertised source(s) missing under ${UPSTREAM_SKILLS_DIR}:\n${lines}`,
+  );
+}
+if (missingAliases.length > 0) {
+  const lines = missingAliases.map((s) => `  ${s}`).join("\n");
+  problems.push(
+    `[copy-skills] ${missingAliases.length} legacy alias target(s) missing in ${PUBLIC_SKILLS_DIR} (check src/data/legacy-skill-dirs.json):\n${lines}`,
+  );
+}
+if (problems.length > 0) {
+  const msg = problems.join("\n");
   if (strict) {
     console.error(msg);
     process.exit(1);

@@ -55,7 +55,7 @@ These skills work with any agent that supports the [Agent Skills](https://agents
 /plugin install stellar-dev@stellar-dev
 ```
 
-Every skill name starts with `stellar-` (for example `stellar-smart-contracts`), so it can't clash with a skill of the same name from another project. In Claude Code, the plugin also adds its own prefix: `/stellar-dev:stellar-smart-contracts`.
+Every skill name starts with `stellar-` (for example `stellar-smart-contracts`), so it is much less likely to clash with another project's skill. In Claude Code, the plugin also adds its own prefix: `/stellar-dev:stellar-smart-contracts`.
 
 ### [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)
 
@@ -100,12 +100,19 @@ Copy the `skills/` directory contents to your assistant's skills location.
 
 In v2.0.0 every skill got the `stellar-` prefix: `smart-contracts` became `stellar-smart-contracts`, `data` became `stellar-data`, and so on. The content didn't change.
 
-- **Claude Code plugin:** run `claude plugin update stellar-dev@stellar-dev`, or open `/plugin`, select the plugin on the Installed tab and choose "Update now". Run `/reload-plugins` in an open session.
+- **Claude Code plugin:** run `claude plugin update stellar-dev@stellar-dev`, or open `/plugin`, select the plugin on the Installed tab and choose "Update now". Run `/reload-plugins` in an open session. Third-party marketplaces don't auto-update by default, so this step is needed.
 - **Codex clone:** run `git pull` in `~/.agents/skills/stellar-dev-skill`. Git removes the old folders.
-- **Copied folders** (npx skills, OpenClaw, manual copy): install again, then remove the old unprefixed folders. This lists the old Stellar folders in a skills directory, without deleting anything:
+- **npx skills:** remove the old names, then add the repo again. Check `npx skills list` first, and remove only the names that came from this repo:
 
   ```bash
-  dir=~/.openclaw/skills   # your agent's skill directory
+  npx skills remove agentic-payments assets cross-chain dapp data post-quantum smart-contracts standards zk-proofs
+  npx skills add https://github.com/stellar/stellar-dev-skill
+  ```
+
+- **Copied folders** (OpenClaw, manual copy): install again, then remove the old unprefixed folders. Set `dir` to your agent's skill directory. This lists the old Stellar folders there, without deleting anything:
+
+  ```bash
+  dir=~/.openclaw/skills
   for s in agentic-payments assets cross-chain dapp data post-quantum smart-contracts standards zk-proofs; do
     grep -qi stellar "$dir/$s/SKILL.md" 2>/dev/null && echo "$dir/$s"
   done
