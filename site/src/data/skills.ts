@@ -374,6 +374,22 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
       "https://raw.githubusercontent.com/nirium-protocol/nirium/main/skills/nirium-agentic-payments/SKILL.md",
   },
   {
+    title: "Nirium Receipts",
+    description:
+      "Create and verify signed receipts for what the ledger doesn't hold: what a payment was for, who approved it, or which file it was based on. Anchors a small record or only a file's hash to IPFS, signed with a Stellar key, and checks it with one command and no account. Says what a receipt does not prove.",
+    pathLabel: "nirium-protocol/nirium",
+    copyValue:
+      "https://raw.githubusercontent.com/nirium-protocol/nirium/main/skills/nirium-receipts/SKILL.md",
+  },
+  {
+    title: "Nirium Post-Quantum Receipts",
+    description:
+      "Add an ML-DSA-65 signature to a signed record, register the key on the signer's Stellar account, and verify it from the CLI, the SDK or a Soroban contract. For data and receipts, not accounts or payments: those are covered by the official post-quantum skill.",
+    pathLabel: "nirium-protocol/nirium",
+    copyValue:
+      "https://raw.githubusercontent.com/nirium-protocol/nirium/main/skills/nirium-post-quantum-receipts/SKILL.md",
+  },
+  {
     title: "Contextio SDK",
     description:
       "Integrate contextio-sdk: verifiable, non-custodial legal context binding (Legal Context Protocol / LCP) for Stellar treasury and payroll. Covers Sign In With Stellar (SEP-53) wallet auth, reading a tenant's treasury/payroll/agent state, triggering an agent proposal, and independently hashing/verifying an LCP document against an on-chain hash.",
