@@ -563,6 +563,14 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
       "https://raw.githubusercontent.com/roman-karpovich/kanatoko-integrator-demo/main/skills/kanatoko/SKILL.md",
   },
   {
+    title: "LumenWipe",
+    description:
+      "Close a Stellar account and recover its locked XLM reserves through the LumenWipe API. Plans the close, fetches unsigned transactions round by round, verifies each with @lumenwipe/verify before signing locally, and submits.",
+    pathLabel: "LumenWipe/lumenwipe",
+    copyValue:
+      "https://www.lumenwipe.com/.well-known/agent-skills/close-stellar-account/SKILL.md",
+  },
+  {
     title: "Parallax Price Guard",
     description:
       "Read a price that several oracles agree on through Parallax, a SEP-40 oracle that gives no price when Reflector, RedStone and Chainlink feeds disagree or jump. Covers reads with the Stellar CLI and the JS SDK, what each refusal means, and pointing a Blend pool at the guard. Testnet only.",
