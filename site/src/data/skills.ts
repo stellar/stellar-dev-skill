@@ -570,6 +570,14 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
     copyValue:
       "https://www.lumenwipe.com/.well-known/agent-skills/close-stellar-account/SKILL.md",
   },
+  {
+    title: "Parallax Price Guard",
+    description:
+      "Read a price that several oracles agree on through Parallax, a SEP-40 oracle that gives no price when Reflector, RedStone and Chainlink feeds disagree or jump. Covers reads with the Stellar CLI and the JS SDK, what each refusal means, and pointing a Blend pool at the guard. Testnet only.",
+    pathLabel: "vincentofweb3/parallax",
+    copyValue:
+      "https://raw.githubusercontent.com/vincentofweb3/parallax/main/SKILL.md",
+  },
 ] as const;
 
 /** `ECOSYSTEM_CARD_SOURCES` sorted by title, case-insensitive. */
