@@ -40,10 +40,10 @@ Curated documentation, SDK, tooling, and learning links. Companion to [SKILL.md]
 - [CLI Installation](https://developers.stellar.org/docs/tools/stellar-cli)
 - [CLI Commands Reference](https://developers.stellar.org/docs/tools/stellar-cli/stellar-cli-commands)
 
-### Scaffold Stellar
-- [Scaffold Stellar](https://scaffoldstellar.org) - Full-stack dApp scaffolding (contracts + React/Vite/TS frontend)
-- [Scaffold Docs](https://developers.stellar.org/docs/tools/scaffold-stellar) - Official documentation
-- [GitHub](https://github.com/theahaco/scaffold-stellar) - Open source (Apache 2.0)
+### Stellar Scaffold
+- [Stellar Scaffold](https://stellarscaffold.org) - Full-stack dApp scaffolding (contracts + React/Vite/TS frontend)
+- [Stellar Scaffold Docs](https://developers.stellar.org/docs/tools/stellar-scaffold) - Official documentation
+- [GitHub](https://github.com/stellar-scaffold/cli) - Open source (Apache 2.0)
 
 ### Quickstart (Local Development)
 - [Quickstart Docker](https://github.com/stellar/quickstart)
@@ -254,8 +254,8 @@ Builders and contributors actively shaping the Stellar ecosystem:
 | Frederic Rezeau | [FredericRezeau](https://github.com/FredericRezeau) | [@FredericRezeau](https://x.com/FredericRezeau) | Litemint, soroban-kit, gaming |
 | Jun Luo (Overcat) | [overcat](https://github.com/overcat) | [@overcat_me](https://x.com/overcat_me) | Lightsail Network, Quasar RPC, Java/Python SDKs, Ledger app |
 | Jay Geng | [jayz22](https://github.com/jayz22) | — | SDF, Soroban SDK, confidential tokens |
-| Chad Ostrowski | [chadoh](https://github.com/chadoh) | [@chadoh](https://x.com/chadoh) | Aha Labs CEO, Scaffold Stellar, Soroban CLI |
-| Willem Wyndham | [willemneal](https://github.com/willemneal) | [@willemneal](https://x.com/willemneal) | Aha Labs co-founder, Scaffold Stellar, JS contract client |
+| Chad Ostrowski | [chadoh](https://github.com/chadoh) | [@chadoh](https://x.com/chadoh) | Aha Labs CEO, Stellar Scaffold, Soroban CLI |
+| Willem Wyndham | [willemneal](https://github.com/willemneal) | [@willemneal](https://x.com/willemneal) | Aha Labs co-founder, Stellar Scaffold, JS contract client |
 
 ### Builder Teams & Companies
 See the [Builder Teams table in ecosystem.md](ecosystem.md#builder-teams--companies) for teams shipping production code on Stellar, with GitHub orgs, websites, and Twitter handles.
