@@ -1,0 +1,11 @@
+{
+  "agentic-payments": "stellar-agentic-payments",
+  "assets": "stellar-assets",
+  "cross-chain": "stellar-cross-chain",
+  "dapp": "stellar-dapp",
+  "data": "stellar-data",
+  "post-quantum": "stellar-post-quantum",
+  "smart-contracts": "stellar-smart-contracts",
+  "standards": "stellar-standards",
+  "zk-proofs": "stellar-zk-proofs"
+}

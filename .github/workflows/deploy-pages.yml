@@ -96,16 +96,19 @@ jobs:
             git archive FETCH_HEAD pr | tar -x -C site/out
           fi
 
-      # Every published skill directory must have a source in skills/.
+      # Every published skill directory must have a source in skills/, or be
+      # a legacy alias (site/src/data/legacy-skill-dirs.json) whose new
+      # directory exists in skills/.
       - name: Verify no orphaned skill directories
         working-directory: .
         run: |
           for dir in site/out/skills/*/; do
             name="$(basename "$dir")"
-            if [ ! -d "skills/$name" ]; then
-              echo "::error::site/out/skills/$name has no source in skills/"
-              exit 1
-            fi
+            [ -d "skills/$name" ] && continue
+            target="$(jq -r --arg n "$name" '.[$n] // empty' site/src/data/legacy-skill-dirs.json)"
+            if [ -n "$target" ] && [ -d "skills/$target" ]; then continue; fi
+            echo "::error::site/out/skills/$name has no source in skills/"
+            exit 1
           done
 
       # peaceiris/actions-gh-pages@v4.1.0 pinned to commit SHA for

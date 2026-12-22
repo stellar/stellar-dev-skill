@@ -5,8 +5,15 @@
  *
  * The site lives at `<repo-root>/site/` alongside `<repo-root>/skills/`.
  * Each card in src/data/skills.ts has a `source` field — an
- * upstream-relative path like "skills/smart-contracts/SKILL.md" — that we copy
+ * upstream-relative path like "skills/stellar-smart-contracts/SKILL.md" — that we copy
  * verbatim into public/, so the upstream layout drives the site URL.
+ *
+ * Legacy paths: skills were renamed with a `stellar-` prefix in v2.0.0
+ * (skills/data/ became skills/stellar-data/). src/data/legacy-skill-dirs.json
+ * maps each old directory name to its new one, and this script also copies
+ * the new directory to the old path, so URLs like /skills/data/SKILL.md keep
+ * working. Cross-skill links inside a copy point at the new directories,
+ * which exist. llms.txt and the sitemap list only the new paths.
  *
  * Flags:
  *   --cached   skip the copy if every advertised source already exists.
@@ -37,6 +44,7 @@ const PUBLIC_DIR = join(SITE_ROOT, "public");
 const PUBLIC_SKILLS_DIR = join(PUBLIC_DIR, "skills");
 const UPSTREAM_SKILLS_DIR = join(REPO_ROOT, "skills");
 const SKILLS_DATA_FILE = join(SITE_ROOT, "src/data/skills.ts");
+const LEGACY_DIRS_FILE = join(SITE_ROOT, "src/data/legacy-skill-dirs.json");
 
 if (!existsSync(UPSTREAM_SKILLS_DIR)) {
   console.error(
@@ -112,10 +120,27 @@ for (const source of sources) {
   }
   // Copy the whole skill directory, not just the SKILL.md: skills may
   // split deep-dive content into companion files (e.g.
-  // skills/smart-contracts/development.md) referenced by relative links, and
+  // skills/stellar-smart-contracts/development.md) referenced by relative links, and
   // those must be served at the same paths.
   mkdirSync(dirname(dest), { recursive: true });
   cpSync(dirname(src), dirname(dest), { recursive: true, dereference: false });
+}
+
+// Serve each renamed skill at its old path too (see the header comment).
+const legacyDirs = JSON.parse(readFileSync(LEGACY_DIRS_FILE, "utf8"));
+let aliased = 0;
+const missingAliases = [];
+for (const [oldDir, newDir] of Object.entries(legacyDirs)) {
+  const src = join(PUBLIC_SKILLS_DIR, newDir);
+  if (!existsSync(src)) {
+    missingAliases.push(`skills/${newDir}/ (legacy alias for skills/${oldDir}/)`);
+    continue;
+  }
+  cpSync(src, join(PUBLIC_SKILLS_DIR, oldDir), {
+    recursive: true,
+    dereference: false,
+  });
+  aliased++;
 }
 
 // Apache-2.0 attribution alongside the content.
@@ -127,9 +152,9 @@ if (existsSync(upstreamLicense)) {
   });
 }
 
-if (missing.length > 0) {
-  const lines = missing.map((s) => `  ${s}`).join("\n");
-  const msg = `[copy-skills] ${missing.length} advertised source(s) missing under ${UPSTREAM_SKILLS_DIR}:\n${lines}`;
+if (missing.length + missingAliases.length > 0) {
+  const lines = [...missing, ...missingAliases].map((s) => `  ${s}`).join("\n");
+  const msg = `[copy-skills] ${missing.length + missingAliases.length} advertised source(s) missing under ${UPSTREAM_SKILLS_DIR}:\n${lines}`;
   if (strict) {
     console.error(msg);
     process.exit(1);
@@ -138,4 +163,6 @@ if (missing.length > 0) {
 }
 
 const ok = sources.length - missing.length;
-console.log(`[copy-skills] copied ${ok}/${sources.length} files`);
+console.log(
+  `[copy-skills] copied ${ok}/${sources.length} files, ${aliased} legacy aliases`,
+);
