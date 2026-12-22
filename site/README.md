@@ -35,9 +35,11 @@ pnpm test:ecosystem-links  # node --test for the two scripts above
 
 The site lives in `site/` alongside `skills/` at the repo root. Each
 entry in `src/data/skills.ts` has a `source` field pointing at an
-upstream path (e.g. `skills/smart-contracts/SKILL.md`).
+upstream path (e.g. `skills/stellar-smart-contracts/SKILL.md`).
 `scripts/copy-skills.mjs` mirrors that path verbatim into `public/`
-on `predev` / `prebuild`. There's no network fetch and no upstream ref
+on `predev` / `prebuild`. It also serves each skill renamed in v2.0.0
+at its old path (`src/data/legacy-skill-dirs.json`), so links like
+`/skills/data/SKILL.md` keep working. There's no network fetch and no upstream ref
 to pin: the site always reflects whatever's on disk in `../skills/`,
 so a PR touching a skill and the site stays internally consistent.
 
@@ -118,13 +120,13 @@ All have local-dev-safe defaults — `pnpm dev` needs no env setup.
 
 ### Main list (`SKILL_CARD_SOURCES`)
 
-For skills hosted in this repo. Add `skills/<your-skill>/SKILL.md` at
+For skills hosted in this repo. Add `skills/stellar-<your-skill>/SKILL.md` at
 the repo root, then append to `SKILL_CARD_SOURCES` in
 `src/data/skills.ts`:
 
 ```ts
 {
-  source: "skills/<your-skill>/SKILL.md",
+  source: "skills/stellar-<your-skill>/SKILL.md",
   category: "Smart Contracts", // any FilterType value
   // Optional overrides — default to the upstream SKILL.md's first H1
   // (title) and frontmatter `description`.

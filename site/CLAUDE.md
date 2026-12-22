@@ -43,6 +43,8 @@ client component.
   stays in the static HTML.
 - `scripts/copy-skills.mjs`: mirrors `../skills/<source>` into
   `public/<source>` on `predev` / `prebuild`. No network; just `cp`.
+  It also copies each skill renamed in v2.0.0 to its old path, from
+  `src/data/legacy-skill-dirs.json`, so old URLs keep working.
 - `scripts/generate-llms-txt.mjs`: writes `public/llms.txt` from
   `src/data/skills.ts`. Imports the frontmatter parser from
   `src/lib/skill-meta.mjs` so the index and the page agree.
@@ -71,12 +73,12 @@ pnpm test:ecosystem-links  # node --test for the two scripts above
 
 ## Adding a skill
 
-**Main list:** add `skills/<your-skill>/SKILL.md` at the repo root,
+**Main list:** add `skills/stellar-<your-skill>/SKILL.md` at the repo root,
 then append to `SKILL_CARD_SOURCES`:
 
 ```ts
 {
-  source: "skills/<your-skill>/SKILL.md",
+  source: "skills/stellar-<your-skill>/SKILL.md",
   category: "Smart Contracts", // any FilterType value
   // Optional overrides — both default to the upstream SKILL.md's
   // first H1 (title) and frontmatter `description`.
