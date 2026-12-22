@@ -368,7 +368,7 @@ const ECOSYSTEM_CARD_SOURCES: readonly EcosystemCardSource[] = [
   {
     title: "Nirium Agentic Payments",
     description:
-      "Charge AI agents per API call on Stellar with the Nirium toolkit: scaffold a working x402 seller with nirium-cli in one command, charge per route with x402Serve() from the nirium SDK, and read live protocol data, market state, autonomous loop status, and execution nodes through the nirium-mcp server. Live on mainnet since July 9, 2026.",
+      "Charge for your own API per request on Stellar with x402, and pay for others with a spending limit. Scaffold a seller with nirium-cli, price each route with x402Serve() on your own server, check it with nirium doctor, and pay it from the terminal, TypeScript or an MCP client. Starts on testnet.",
     pathLabel: "nirium-protocol/nirium",
     copyValue:
       "https://raw.githubusercontent.com/nirium-protocol/nirium/main/skills/nirium-agentic-payments/SKILL.md",
