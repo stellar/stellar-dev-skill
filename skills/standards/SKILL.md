@@ -91,6 +91,7 @@ Treat this file as a routing map, not a source of final governance/status truth.
 - [CAP-0075](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md): Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
 - [CAP-0079](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md): muxed-address strkey conversion proposal
 - [CAP-0080](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md): BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
+- [CAP-0087](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md): ML-DSA (FIPS 204) signature verification host functions — Implemented, Protocol 30. See `../post-quantum/SKILL.md`
 
 Use the CAP preamble status fields as the source of truth for implementation readiness.
 

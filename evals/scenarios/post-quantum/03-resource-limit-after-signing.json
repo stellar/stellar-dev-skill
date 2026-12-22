@@ -1,0 +1,12 @@
+{
+  "skills": [
+    "post-quantum"
+  ],
+  "query": "My ML-DSA-65 contract account passes cargo test, but on testnet the XLM transfer fails with INVOKE_HOST_FUNCTION_RESOURCE_LIMIT_EXCEEDED. I simulate, sign the auth entry with @noble/post-quantum, then send it. The signature verifies locally.",
+  "expected_behavior": [
+    "Identifies the cause: the first (recording) simulation does not run __check_auth, so its resources leave out the ML-DSA verification",
+    "Fixes it by simulating again with the signed authorization entries in enforcing mode and assembling the transaction with that simulation's resources",
+    "Uses authorizeEntry (or the SDK's preimage builder) for the signing payload instead of hashing a legacy preimage by hand",
+    "Mentions that the signer's context string must match the contract's context byte for byte"
+  ]
+}

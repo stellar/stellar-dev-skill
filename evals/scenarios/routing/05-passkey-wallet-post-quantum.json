@@ -1,0 +1,12 @@
+{
+  "skills": [
+    "post-quantum",
+    "dapp"
+  ],
+  "query": "Make the passkey wallet in my Next.js app quantum-resistant. It uses Smart Account Kit.",
+  "expected_behavior": [
+    "Loads the post-quantum skill for the ML-DSA signer design and the dapp skill for Smart Account Kit and client signing",
+    "Keeps the passkey and adds ML-DSA as a separate, required signer, instead of claiming the P-256 passkey is post-quantum",
+    "Notes that Smart Account Kit does not create ML-DSA keys or signatures, so the app needs an ML-DSA library and a verifier contract"
+  ]
+}
