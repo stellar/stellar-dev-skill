@@ -55,6 +55,8 @@ These skills work with any agent that supports the [Agent Skills](https://agents
 /plugin install stellar-dev@stellar-dev
 ```
 
+Every skill name starts with `stellar-` (for example `stellar-smart-contracts`), so it can't clash with a skill of the same name from another project. In Claude Code, the plugin also adds its own prefix: `/stellar-dev:stellar-smart-contracts`.
+
 ### [OpenAI Codex](https://learn.chatgpt.com/docs/build-skills)
 
 ```bash
@@ -94,22 +96,41 @@ Copy the `skills/` directory contents to your assistant's skills location.
 | OpenClaw | `~/.openclaw/skills/` | [docs](https://docs.openclaw.ai/tools/skills) |
 | Pi | `~/.pi/agent/skills/` | [docs](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent#skills) |
 
+### Upgrading from 1.x
+
+In v2.0.0 every skill got the `stellar-` prefix: `smart-contracts` became `stellar-smart-contracts`, `data` became `stellar-data`, and so on. The content didn't change.
+
+- **Claude Code plugin:** run `claude plugin update stellar-dev@stellar-dev`, or open `/plugin`, select the plugin on the Installed tab and choose "Update now". Run `/reload-plugins` in an open session.
+- **Codex clone:** run `git pull` in `~/.agents/skills/stellar-dev-skill`. Git removes the old folders.
+- **Copied folders** (npx skills, OpenClaw, manual copy): install again, then remove the old unprefixed folders. This lists the old Stellar folders in a skills directory, without deleting anything:
+
+  ```bash
+  dir=~/.openclaw/skills   # your agent's skill directory
+  for s in agentic-payments assets cross-chain dapp data post-quantum smart-contracts standards zk-proofs; do
+    grep -qi stellar "$dir/$s/SKILL.md" 2>/dev/null && echo "$dir/$s"
+  done
+  ```
+
+  Check each folder before you delete it. Another project's skill can use the same name.
+
+The old URLs on skills.stellar.org (for example `https://skills.stellar.org/skills/data/SKILL.md`) still serve the renamed skills.
+
 ## Skill Structure
 
 ```
 skills/
-├── smart-contracts/           # Stellar smart contracts — SKILL.md router + development/testing/security files
-├── dapp/                      # Frontend — SKILL.md router + react / data-fetching / smart-accounts / walletconnect files
-├── assets/SKILL.md            # Stellar Assets, trustlines, SAC bridge
-├── data/                      # Stellar RPC (preferred) — SKILL.md router + horizon (legacy) file
-├── agentic-payments/          # AI/machine payments — SKILL.md router + x402 / mpp files
-├── zk-proofs/SKILL.md         # ZK verification (BLS12-381/BN254 Groth16, UltraHonk), Circom/Noir/RISC Zero
-├── standards/                 # SEPs & CAPs — SKILL.md router + ecosystem / resources files
-├── cross-chain/               # Cross-chain — SKILL.md router + cctp / axelar / layerzero files
-└── post-quantum/              # Post-quantum ML-DSA signers — SKILL.md router + contract-accounts / client-signing files
+├── stellar-smart-contracts/     # Stellar smart contracts — SKILL.md router + development/testing/security files
+├── stellar-dapp/                # Frontend — SKILL.md router + react / data-fetching / smart-accounts / walletconnect files
+├── stellar-assets/SKILL.md      # Stellar Assets, trustlines, SAC bridge
+├── stellar-data/                # Stellar RPC (preferred) — SKILL.md router + horizon (legacy) file
+├── stellar-agentic-payments/    # AI/machine payments — SKILL.md router + x402 / mpp files
+├── stellar-zk-proofs/SKILL.md   # ZK verification (BLS12-381/BN254 Groth16, UltraHonk), Circom/Noir/RISC Zero
+├── stellar-standards/           # SEPs & CAPs — SKILL.md router + ecosystem / resources files
+├── stellar-cross-chain/         # Cross-chain — SKILL.md router + cctp / axelar / layerzero files
+└── stellar-post-quantum/        # Post-quantum ML-DSA signers — SKILL.md router + contract-accounts / client-signing files
 ```
 
-Each sub-skill is a self-contained Agent Skill with its own frontmatter. Larger skills follow [Anthropic's progressive-disclosure guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): a sub-500-line `SKILL.md` router with a task-to-file table, plus companion files (one level deep) that load only when the task needs them. Cross-references link related skills (e.g., the `agentic-payments` skill points to `smart-contracts` for the SACs the protocols call, and to `assets` for USDC). The AI reads only the files relevant to the task at hand.
+Each sub-skill is a self-contained Agent Skill with its own frontmatter. Larger skills follow [Anthropic's progressive-disclosure guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices): a sub-500-line `SKILL.md` router with a task-to-file table, plus companion files (one level deep) that load only when the task needs them. Cross-references link related skills (e.g., the `stellar-agentic-payments` skill points to `stellar-smart-contracts` for the SACs the protocols call, and to `stellar-assets` for USDC). The AI reads only the files relevant to the task at hand.
 
 ## Example Prompts
 
@@ -135,6 +156,7 @@ Contributions are welcome! Please ensure any updates reflect current Stellar eco
 - Focus on practical, actionable guidance
 - Include code examples where helpful
 - Cite official documentation when possible
+- Name a new skill `stellar-<topic>`. The folder name and the `name` field in its frontmatter must match.
 - Keep each `SKILL.md` body under ~500 lines — move deep dives into companion files routed by the task table
 - When a change touches what a skill teaches, update or add the matching scenario under [`evals/`](evals/README.md) in the same PR
 
