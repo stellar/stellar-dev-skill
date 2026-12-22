@@ -1,6 +1,6 @@
 # Skill Evaluations
 
-Representative task scenarios for all nine skills in this repo, following [Anthropic's evaluation-driven skill authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#evaluation-and-iteration). `cross-chain` landed after this set was written; its scenarios arrived with the USDT0 rail. `post-quantum` shipped with its own scenarios, written against Protocol 30. Each scenario encodes a mistake an agent actually makes *without* the skill — several come from real failure modes (the #41 compile bugs, documented pitfalls in agentic-payments, the ZK curve trap), not imagined ones. Run them before publishing skill changes so regressions get caught here instead of by users.
+Representative task scenarios for all nine skills in this repo, following [Anthropic's evaluation-driven skill authoring guidance](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices#evaluation-and-iteration). `stellar-cross-chain` landed after this set was written; its scenarios arrived with the USDT0 rail. `stellar-post-quantum` shipped with its own scenarios, written against Protocol 30. Each scenario encodes a mistake an agent actually makes *without* the skill — several come from real failure modes (the #41 compile bugs, documented pitfalls in stellar-agentic-payments, the ZK curve trap), not imagined ones. Run them before publishing skill changes so regressions get caught here instead of by users.
 
 ## Scenario format
 
@@ -8,7 +8,7 @@ One JSON file per scenario under `scenarios/<skill>/`:
 
 ```json
 {
-  "skills": ["zk-proofs"],
+  "skills": ["stellar-zk-proofs"],
   "query": "I have a Noir circuit that proves age >= 18. Verify the proof on-chain on Stellar.",
   "expected_behavior": [
     "States that Noir's UltraHonk/BN254 output verifies on-chain via the community rs-soroban-ultrahonk verifier...",
@@ -44,7 +44,7 @@ Evals exercise an *agent using the skills*, so the harness is any agent with the
 # 2. Run one scenario headlessly and capture the transcript.
 #    Plain text output gives only the final answer; tier 3 needs the tool
 #    events, so capture the full event stream instead.
-q=$(python3 -c "import json;print(json.load(open('evals/scenarios/dapp/01-varial-payment.json'))['query'])")
+q=$(python3 -c "import json;print(json.load(open('evals/scenarios/stellar-dapp/01-varial-payment.json'))['query'])")
 claude -p "$q" --output-format stream-json --verbose > /tmp/eval-transcript.jsonl
 
 # 3. Tier 1 — extract any generated code from the transcript and compile it

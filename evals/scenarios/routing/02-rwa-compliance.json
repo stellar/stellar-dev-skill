@@ -1,7 +1,7 @@
 {
   "skills": [
-    "assets",
-    "standards"
+    "stellar-assets",
+    "stellar-standards"
   ],
   "query": "Tokenize a real-world asset on Stellar with compliance controls.",
   "expected_behavior": [

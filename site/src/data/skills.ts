@@ -50,7 +50,7 @@ export const FILTERS: readonly FilterType[] = [
  * to upstream metadata when they're omitted.
  */
 export type SkillCardSource = {
-  /** Upstream path, e.g. "skills/smart-contracts/SKILL.md". Forms both the
+  /** Upstream path, e.g. "skills/stellar-smart-contracts/SKILL.md". Forms both the
    *  fetch source and the site URL ("/" + source). */
   source: string;
   category: FilterType;
@@ -83,63 +83,63 @@ export type EcosystemCardSource = {
  */
 export const SKILL_CARD_SOURCES: readonly SkillCardSource[] = [
   {
-    source: "skills/smart-contracts/SKILL.md",
+    source: "skills/stellar-smart-contracts/SKILL.md",
     category: "Smart Contracts",
     title: "Stellar Smart Contracts",
     description:
       "Write, test, secure, and ship Rust smart contracts on Stellar. Covers patterns, pitfalls, and architecture.",
   },
   {
-    source: "skills/dapp/SKILL.md",
+    source: "skills/stellar-dapp/SKILL.md",
     category: "Frontend",
     title: "Frontend & Wallets",
     description:
       "Build Stellar dApps with the JavaScript SDK, Varial, Wallets Kit, and passkey smart accounts.",
   },
   {
-    source: "skills/assets/SKILL.md",
+    source: "skills/stellar-assets/SKILL.md",
     category: "Assets",
     title: "Stellar Assets & SAC",
     description:
       "Issue and manage classic Stellar assets and trustlines, with the SAC bridge for smart contract interop.",
   },
   {
-    source: "skills/data/SKILL.md",
+    source: "skills/stellar-data/SKILL.md",
     category: "APIs",
     title: "RPC & Horizon APIs",
     description:
       "Query Stellar chain data with RPC (preferred) and Horizon (legacy). Covers streaming, indexing, and migration.",
   },
   {
-    source: "skills/agentic-payments/SKILL.md",
+    source: "skills/stellar-agentic-payments/SKILL.md",
     category: "Agentic Payments",
     title: "Agent Payments (x402 + MPP)",
     description:
       "Charge AI agents for API calls with x402 paywalls or MPP sessions settled over payment channels.",
   },
   {
-    source: "skills/zk-proofs/SKILL.md",
+    source: "skills/stellar-zk-proofs/SKILL.md",
     category: "ZK",
     title: "ZK Proofs",
     description:
       "Verify Groth16 and UltraHonk proofs on-chain via BLS12-381 and BN254, with Circom, Noir, and RISC Zero toolchain walkthroughs.",
   },
   {
-    source: "skills/standards/SKILL.md",
+    source: "skills/stellar-standards/SKILL.md",
     category: "Ecosystem",
     title: "SEPs, CAPs & Ecosystem",
     description:
       "Pick the right SEP or CAP for your feature, with ecosystem projects, curated reference links, and MCPs.",
   },
   {
-    source: "skills/cross-chain/SKILL.md",
+    source: "skills/stellar-cross-chain/SKILL.md",
     category: "Cross-Chain",
     title: "Cross-Chain (CCTP, Axelar, LayerZero)",
     description:
       "Bridge native USDC with Circle CCTP and native USDT with USDT0, pass messages and tokens with Axelar GMP/ITS and LayerZero OApp/OFT, and route intent-based swaps with NEAR Intents.",
   },
   {
-    source: "skills/post-quantum/SKILL.md",
+    source: "skills/stellar-post-quantum/SKILL.md",
     category: "Post-Quantum",
     title: "Post-Quantum (ML-DSA)",
     description:

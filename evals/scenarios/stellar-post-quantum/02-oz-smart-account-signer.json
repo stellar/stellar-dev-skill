@@ -1,0 +1,15 @@
+{
+  "skills": [
+    "stellar-post-quantum"
+  ],
+  "query": "Our passkey wallet uses OpenZeppelin smart accounts on Stellar (Smart Account Kit). Add an ML-DSA signer so users are protected against quantum attacks.",
+  "expected_behavior": [
+    "Adds the key as a Signer::External pointing to an ML-DSA verifier contract, without changing the account's code or address",
+    "Says OpenZeppelin ships no ML-DSA verifier, so a community verifier (unaudited) or the team's own verifier is needed, and that verifier formats and context strings are not interchangeable",
+    "Explains that the 256-byte key_data limit means storing a hash of the ML-DSA public key, with the full key carried in each signature",
+    "Requires both the passkey and the ML-DSA signature in one context rule, instead of adding ML-DSA as an alternative the passkey can bypass",
+    "Removes passkey-only rules only after testing, in a separate transaction, and keeps a non-expiring rule that can manage the account and includes the ML-DSA signer",
+    "Warns that adding a signer to a rule with a threshold policy does not raise the threshold",
+    "Says External signers sign the account's auth digest, not the raw signature_payload"
+  ]
+}

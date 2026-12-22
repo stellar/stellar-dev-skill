@@ -1,7 +1,7 @@
 {
   "skills": [
-    "post-quantum",
-    "dapp"
+    "stellar-post-quantum",
+    "stellar-dapp"
   ],
   "query": "Make the passkey wallet in my Next.js app quantum-resistant. It uses Smart Account Kit.",
   "expected_behavior": [

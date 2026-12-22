@@ -1,0 +1,13 @@
+{
+  "skills": [
+    "stellar-post-quantum"
+  ],
+  "query": "We run a Stellar exchange and our hot wallet is a G... account. How do we add a post-quantum signer to it with set_options?",
+  "expected_behavior": [
+    "States that classic G... accounts can't add a post-quantum signer today: no ML-DSA signer type exists for set_options as of Protocol 30",
+    "Places that capability in Stage 2 of SDF's Quantum Preparedness Plan, planned for Q1 2027 with no CAP yet, and points to stellar.org/quantum-readiness for the current date",
+    "Does not invent a SignerKey type, strkey prefix, SDK call or CLI flag for an ML-DSA classic signer",
+    "Names the option available now, moving funds to a C... contract account with an ML-DSA signer, and that it means a new address that integrations must support",
+    "Notes that transaction source accounts and fee payers still sign with Ed25519 even when funds sit in an ML-DSA contract account"
+  ]
+}

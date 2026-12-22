@@ -1,7 +1,7 @@
 {
   "skills": [
-    "dapp",
-    "agentic-payments"
+    "stellar-dapp",
+    "stellar-agentic-payments"
   ],
   "query": "Build a dapp where users pay per API call with USDC on Stellar.",
   "expected_behavior": [

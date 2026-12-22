@@ -1,5 +1,5 @@
 {
-  "skills": ["smart-contracts"],
+  "skills": ["stellar-smart-contracts"],
   "query": "In a Soroban contract, how do I store an account id and multiply two i128 amounts without overflowing?",
   "expected_behavior": [
     "Loads the smart-contracts skill for storage and checked arithmetic",
