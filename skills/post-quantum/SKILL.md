@@ -1,5 +1,5 @@
 ---
-name: post-quantum
+name: stellar-post-quantum
 description: Post-quantum (quantum-resistant) signatures on Stellar. Entry point with the Quantum Preparedness Plan status (what works for C contract accounts today, what waits for G classic accounts), the CAP-87 ML-DSA host functions, and the pitfalls that make an ML-DSA signer bypassable, routing to contract-accounts.md (ML-DSA signers on OpenZeppelin smart accounts and in a custom __check_auth, tests, upgrading a deployed account, Crossmint, Nido, Manatee) and client-signing.md (key generation, signing auth entries, re-simulation, key custody, context strings). Use when making a Stellar wallet, smart account, exchange, custodian or issuer quantum-safe, adding ML-DSA (FIPS 204, Dilithium) signers, calling ml_dsa_65_verify or verify_sig_ml_dsa_*, or asking whether Stellar or G addresses are quantum safe, about Protocol 30 (CAP-87), or about the Stage 2 upgrade for classic accounts.
 user-invocable: true
 argument-hint: "[post-quantum task]"
@@ -86,7 +86,7 @@ Which parameter set: SDF engineers recommend **at least ML-DSA-65**, with the op
 5. **Add, test, then tighten, in separate transactions.** Add the ML-DSA signer, prove it works with a small action, and only then remove the old paths. Never remove an old signer in the same transaction that adds the new one, and never remove the last rule or signer that can manage the account: a wrong client signature or a lost key then locks the account for good.
 6. **Don't invent APIs.** As of Protocol 30 there is no ML-DSA signer type for classic accounts, no ML-DSA key generation in the Stellar SDKs or CLI, no SEP-23 strkey for ML-DSA keys, and no ML-DSA verifier shipped by OpenZeppelin. Proposals and draft branches exist; none of them is usable on the network.
 7. **Estimate cost on the target network.** Rent on Mainnet is much higher than on testnet, so a testnet deploy or signer-add cost says little about Mainnet. Simulate on the network you'll use.
-8. **Pairing-based ZK isn't post-quantum.** Groth16 over BN254 or BLS12-381 breaks under Shor's algorithm the same way Ed25519 does, and the plan doesn't cover ZK proof systems yet. See `../zk-proofs/SKILL.md` for what those verifiers are, and don't present them as quantum-safe.
+8. **Pairing-based ZK isn't post-quantum.** Groth16 over BN254 or BLS12-381 breaks under Shor's algorithm the same way Ed25519 does, and the plan doesn't cover ZK proof systems yet. See `../stellar-zk-proofs/SKILL.md` for what those verifiers are, and don't present them as quantum-safe.
 
 ## Classic `G...` accounts: planning for Stage 2
 
@@ -117,11 +117,11 @@ What a `G...` account holder can do now: list every place that signs with Ed2551
 
 ## Related skills
 
-- `__check_auth`, storage, upgrades, contract testing → `../smart-contracts/SKILL.md`
-- Smart Account Kit, passkeys, relayers, frontend signing → `../dapp/SKILL.md` and `../dapp/smart-accounts.md`
-- CAPs and SEPs referenced here → `../standards/SKILL.md`
-- ZK verifiers and the pairing curves they use → `../zk-proofs/SKILL.md`
-- Issuer accounts, signers and thresholds → `../assets/SKILL.md`
+- `__check_auth`, storage, upgrades, contract testing → `../stellar-smart-contracts/SKILL.md`
+- Smart Account Kit, passkeys, relayers, frontend signing → `../stellar-dapp/SKILL.md` and `../stellar-dapp/smart-accounts.md`
+- CAPs and SEPs referenced here → `../stellar-standards/SKILL.md`
+- ZK verifiers and the pairing curves they use → `../stellar-zk-proofs/SKILL.md`
+- Issuer accounts, signers and thresholds → `../stellar-assets/SKILL.md`
 
 ## Sources
 

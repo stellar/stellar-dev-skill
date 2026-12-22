@@ -129,7 +129,7 @@ const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase })
   )
   .setTimeout(60)
   .build();
-// then: simulate, sign, submit (see ../dapp/SKILL.md)
+// then: simulate, sign, submit (see ../stellar-dapp/SKILL.md)
 ```
 
 On `finalityThreshold`: outbound-from-Stellar transfers always execute at **Standard** — Stellar finality is already effectively instant, so there is nothing for Fast to accelerate. Iris reports `finalityThresholdExecuted: 2000` even when you request `1000`, with no fast fee charged.

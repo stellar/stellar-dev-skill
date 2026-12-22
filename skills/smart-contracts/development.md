@@ -322,7 +322,7 @@ What to internalize:
 
   The SAC emits these same shapes with one addition: the SEP-0011 asset string (`CODE:ISSUER` or `native`) as a trailing topic.
 
-Custom token implementations, asset issuance, and SAC deployment: `../assets/SKILL.md`. Interface spec: [SEP-41](https://stellar.org/protocol/sep-41), [token interface docs](https://developers.stellar.org/docs/tokens/token-interface).
+Custom token implementations, asset issuance, and SAC deployment: `../stellar-assets/SKILL.md`. Interface spec: [SEP-41](https://stellar.org/protocol/sep-41), [token interface docs](https://developers.stellar.org/docs/tokens/token-interface).
 
 ## Upgradeability
 
@@ -460,4 +460,4 @@ Rows are keyed by the text the CLI or the compiler actually prints — search th
 
 Inside a workspace you can skip the path entirely: `stellar contract deploy` with neither `--wasm` nor `--wasm-hash` builds the project and uses its own output.
 
-Client-side issues (wallet detection, trustlines, transaction building from JS) are covered in `../dapp/SKILL.md` and `../data/SKILL.md`.
+Client-side issues (wallet detection, trustlines, transaction building from JS) are covered in `../stellar-dapp/SKILL.md` and `../stellar-data/SKILL.md`.

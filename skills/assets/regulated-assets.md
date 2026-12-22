@@ -45,4 +45,4 @@ Build and sign the transaction, then POST it as `tx` (base64 envelope XDR, JSON 
 
 The approval server signs but never submits; the wallet submits. The Go reference server that SEP-0008 links was removed from `stellar/go-stellar-sdk` in October 2025, so plan to build your own.
 
-SEP-0008 works on classic assets and trustline flags. For permissioned contract tokens see SEP-0057 (T-REX, Draft) in [`../standards/SKILL.md`](../standards/SKILL.md).
+SEP-0008 works on classic assets and trustline flags. For permissioned contract tokens see SEP-0057 (T-REX, Draft) in [`../stellar-standards/SKILL.md`](../stellar-standards/SKILL.md).

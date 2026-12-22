@@ -1,5 +1,5 @@
 ---
-name: smart-contracts
+name: stellar-smart-contracts
 description: Stellar smart contract development (Rust, soroban-sdk). Entry point with project setup, contract anatomy, and build/deploy workflow, routing to three companion files in this directory — development.md (storage/TTL, authorization, cross-contract calls, tokens, events, errors, upgrades, fees, troubleshooting), testing.md (unit, fuzz, property, fork, mutation, integration), and security.md (vulnerability classes, checklists, tooling, audits). Use when writing, testing, reviewing, securing, debugging, or shipping Stellar smart contracts, including anything the user calls "Soroban" — Soroban contracts, soroban-sdk, Soroban auth/storage/TTL errors, SEP-41 tokens, or SAC integration from contract code.
 user-invocable: true
 argument-hint: "[contract task]"
@@ -25,12 +25,12 @@ This file covers setup and the core workflow. The deep dives live alongside it �
 - Debugging a contract-specific error (auth, storage, archival, resource limits)
 
 ## Related skills
-- Asset issuance, trustlines, and SAC deployment → `../assets/SKILL.md`
-- Frontend/wallets that call your contract → `../dapp/SKILL.md`
-- Chain data queries (RPC/Horizon) → `../data/SKILL.md`
-- ZK verification (BLS12-381, Groth16, Circom/Noir/RISC Zero) → `../zk-proofs/SKILL.md`
-- Post-quantum ML-DSA signers in `__check_auth` (CAP-87) → `../post-quantum/SKILL.md`
-- SEP/CAP standards and ecosystem links → `../standards/SKILL.md`
+- Asset issuance, trustlines, and SAC deployment → `../stellar-assets/SKILL.md`
+- Frontend/wallets that call your contract → `../stellar-dapp/SKILL.md`
+- Chain data queries (RPC/Horizon) → `../stellar-data/SKILL.md`
+- ZK verification (BLS12-381, Groth16, Circom/Noir/RISC Zero) → `../stellar-zk-proofs/SKILL.md`
+- Post-quantum ML-DSA signers in `__check_auth` (CAP-87) → `../stellar-post-quantum/SKILL.md`
+- SEP/CAP standards and ecosystem links → `../stellar-standards/SKILL.md`
 
 ## Versions
 

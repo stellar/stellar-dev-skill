@@ -1,5 +1,5 @@
 ---
-name: data
+name: stellar-data
 description: Querying Stellar chain data via Stellar RPC (preferred) and Horizon (legacy). Covers RPC JSON-RPC methods, Horizon REST endpoints, streaming, pagination, historical queries, Hubble/Galexie for deep history, and the RPC/Horizon migration story. Use when reading balances, transactions, operations, ledgers, contract events, or building any indexer/analytics workflow.
 user-invocable: true
 argument-hint: "[data task]"
@@ -17,10 +17,10 @@ API access for reading chain state. Stellar RPC is the preferred entry point for
 - Choosing between RPC and Horizon for a given workflow
 
 ## Related skills
-- Building transactions to send → `../dapp/SKILL.md`
-- Smart contract simulation and event emission → `../smart-contracts/SKILL.md`
-- Asset balance and trustline lookups → `../assets/SKILL.md`
-- Standards (SEP-7 deeplinks, SEP-10 auth) → `../standards/SKILL.md`
+- Building transactions to send → `../stellar-dapp/SKILL.md`
+- Smart contract simulation and event emission → `../stellar-smart-contracts/SKILL.md`
+- Asset balance and trustline lookups → `../stellar-assets/SKILL.md`
+- Standards (SEP-7 deeplinks, SEP-10 auth) → `../stellar-standards/SKILL.md`
 
 ---
 
@@ -302,7 +302,7 @@ See the full indexer directory: https://developers.stellar.org/docs/data/indexer
 
 ## Network Configuration
 
-> For a React/Next.js-specific setup, see the [dapp skill](../dapp/SKILL.md).
+> For a React/Next.js-specific setup, see the [stellar-dapp skill](../stellar-dapp/SKILL.md).
 > For mainnet RPC, set `STELLAR_MAINNET_RPC_URL` from a provider in the [RPC providers directory](https://developers.stellar.org/docs/data/apis/rpc/providers).
 
 ### Environment-Based Setup

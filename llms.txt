@@ -72,57 +72,57 @@ The skills installed via the methods above, grouped by category.
 
 ### Smart Contracts
 
-- [Stellar Smart Contracts](https://skills.stellar.org/skills/smart-contracts/SKILL.md): Stellar smart contract development (Rust, soroban-sdk). Entry point with project setup, contract anatomy, and build/deploy workflow, routing to three companion files in this directory — development.md (storage/TTL, authorization, cross-contract calls, tokens, events, errors, upgrades, fees, troubleshooting), testing.md (unit, fuzz, property, fork, mutation, integration), and security.md (vulnerability classes, checklists, tooling, audits). Use when writing, testing, reviewing, securing, debugging, or shipping Stellar smart contracts, including anything the user calls "Soroban" — Soroban contracts, soroban-sdk, Soroban auth/storage/TTL errors, SEP-41 tokens, or SAC integration from contract code.
-  - [Development Patterns](https://skills.stellar.org/skills/smart-contracts/development.md)
-  - [Security](https://skills.stellar.org/skills/smart-contracts/security.md)
-  - [Testing](https://skills.stellar.org/skills/smart-contracts/testing.md)
+- [Stellar Smart Contracts](https://skills.stellar.org/skills/stellar-smart-contracts/SKILL.md): Stellar smart contract development (Rust, soroban-sdk). Entry point with project setup, contract anatomy, and build/deploy workflow, routing to three companion files in this directory — development.md (storage/TTL, authorization, cross-contract calls, tokens, events, errors, upgrades, fees, troubleshooting), testing.md (unit, fuzz, property, fork, mutation, integration), and security.md (vulnerability classes, checklists, tooling, audits). Use when writing, testing, reviewing, securing, debugging, or shipping Stellar smart contracts, including anything the user calls "Soroban" — Soroban contracts, soroban-sdk, Soroban auth/storage/TTL errors, SEP-41 tokens, or SAC integration from contract code.
+  - [Development Patterns](https://skills.stellar.org/skills/stellar-smart-contracts/development.md)
+  - [Security](https://skills.stellar.org/skills/stellar-smart-contracts/security.md)
+  - [Testing](https://skills.stellar.org/skills/stellar-smart-contracts/testing.md)
 
 ### Agentic Payments
 
-- [Agent Payments (x402 + MPP)](https://skills.stellar.org/skills/agentic-payments/SKILL.md): Agentic and machine-to-machine payments on Stellar. Covers x402 (HTTP 402 paid APIs through a facilitator, fee-sponsored clients; the guide configures OZ Channels) and MPP (Machine Payments Protocol) in both Charge mode (per-request SAC) and Session mode (channel-backed off-chain commits, high-frequency; formerly called Channel mode). Defaults to USDC (SEP-41 SAC) on `stellar:testnet`/`stellar:pubnet` (CAIP-2). Use when selling a paid API to AI agents, building an x402 client, or designing a payment-channel architecture for high-frequency agent traffic.
-  - [MPP — Machine Payments Protocol (Charge + Session)](https://skills.stellar.org/skills/agentic-payments/mpp.md)
-  - [x402 — Paid APIs + Agent Buyer Clients](https://skills.stellar.org/skills/agentic-payments/x402.md)
+- [Agent Payments (x402 + MPP)](https://skills.stellar.org/skills/stellar-agentic-payments/SKILL.md): Agentic and machine-to-machine payments on Stellar. Covers x402 (HTTP 402 paid APIs through a facilitator, fee-sponsored clients; the guide configures OZ Channels) and MPP (Machine Payments Protocol) in both Charge mode (per-request SAC) and Session mode (channel-backed off-chain commits, high-frequency; formerly called Channel mode). Defaults to USDC (SEP-41 SAC) on `stellar:testnet`/`stellar:pubnet` (CAIP-2). Use when selling a paid API to AI agents, building an x402 client, or designing a payment-channel architecture for high-frequency agent traffic.
+  - [MPP — Machine Payments Protocol (Charge + Session)](https://skills.stellar.org/skills/stellar-agentic-payments/mpp.md)
+  - [x402 — Paid APIs + Agent Buyer Clients](https://skills.stellar.org/skills/stellar-agentic-payments/x402.md)
 
 ### Frontend
 
-- [Frontend & Wallets](https://skills.stellar.org/skills/dapp/SKILL.md): Stellar dApp / frontend development. Covers the JavaScript stellar-sdk (browser + Node.js), Varial wallet, Stellar Wallets Kit (multi-wallet), WalletConnect and WalletConnect Pay, Wallet Standard, smart accounts with passkeys, transaction building / signing / submission, smart contract invocation from the client, simulation, and error handling. Use when building a React/Next.js/Node.js app that talks to Stellar — classic operations or smart contracts. Blux is also an option.
-  - [Client-Side Data Fetching](https://skills.stellar.org/skills/dapp/data-fetching.md)
-  - [React & Next.js Patterns](https://skills.stellar.org/skills/dapp/react.md)
-  - [Smart Accounts (Passkeys) & Fee Sponsorship](https://skills.stellar.org/skills/dapp/smart-accounts.md)
-  - [WalletConnect on Stellar](https://skills.stellar.org/skills/dapp/walletconnect.md)
+- [Frontend & Wallets](https://skills.stellar.org/skills/stellar-dapp/SKILL.md): Stellar dApp / frontend development. Covers the JavaScript stellar-sdk (browser + Node.js), Varial wallet, Stellar Wallets Kit (multi-wallet), WalletConnect and WalletConnect Pay, Wallet Standard, smart accounts with passkeys, transaction building / signing / submission, smart contract invocation from the client, simulation, and error handling. Use when building a React/Next.js/Node.js app that talks to Stellar — classic operations or smart contracts. Blux is also an option.
+  - [Client-Side Data Fetching](https://skills.stellar.org/skills/stellar-dapp/data-fetching.md)
+  - [React & Next.js Patterns](https://skills.stellar.org/skills/stellar-dapp/react.md)
+  - [Smart Accounts (Passkeys) & Fee Sponsorship](https://skills.stellar.org/skills/stellar-dapp/smart-accounts.md)
+  - [WalletConnect on Stellar](https://skills.stellar.org/skills/stellar-dapp/walletconnect.md)
 
 ### Assets
 
-- [Stellar Assets & SAC](https://skills.stellar.org/skills/assets/SKILL.md): Stellar Assets (classic) + trustlines + Stellar Asset Contract (SAC) bridge to smart contracts. Covers asset issuance, distribution, authorization flags, clawback, regulated assets, trustline management, and the SAC interop layer that exposes classic assets as SEP-41 contract tokens. Use when tokenizing real-world assets, issuing stablecoins, managing trustlines, or bridging classic assets to smart contracts.
-  - [Regulated Assets (SEP-0008)](https://skills.stellar.org/skills/assets/regulated-assets.md)
+- [Stellar Assets & SAC](https://skills.stellar.org/skills/stellar-assets/SKILL.md): Stellar Assets (classic) + trustlines + Stellar Asset Contract (SAC) bridge to smart contracts. Covers asset issuance, distribution, authorization flags, clawback, regulated assets, trustline management, and the SAC interop layer that exposes classic assets as SEP-41 contract tokens. Use when tokenizing real-world assets, issuing stablecoins, managing trustlines, or bridging classic assets to smart contracts.
+  - [Regulated Assets (SEP-0008)](https://skills.stellar.org/skills/stellar-assets/regulated-assets.md)
 
 ### APIs
 
-- [RPC & Horizon APIs](https://skills.stellar.org/skills/data/SKILL.md): Querying Stellar chain data via Stellar RPC (preferred) and Horizon (legacy). Covers RPC JSON-RPC methods, Horizon REST endpoints, streaming, pagination, historical queries, Hubble/Galexie for deep history, and the RPC/Horizon migration story. Use when reading balances, transactions, operations, ledgers, contract events, or building any indexer/analytics workflow.
-  - [Horizon API (Legacy)](https://skills.stellar.org/skills/data/horizon.md)
+- [RPC & Horizon APIs](https://skills.stellar.org/skills/stellar-data/SKILL.md): Querying Stellar chain data via Stellar RPC (preferred) and Horizon (legacy). Covers RPC JSON-RPC methods, Horizon REST endpoints, streaming, pagination, historical queries, Hubble/Galexie for deep history, and the RPC/Horizon migration story. Use when reading balances, transactions, operations, ledgers, contract events, or building any indexer/analytics workflow.
+  - [Horizon API (Legacy)](https://skills.stellar.org/skills/stellar-data/horizon.md)
 
 ### ZK
 
-- [ZK Proofs](https://skills.stellar.org/skills/zk-proofs/SKILL.md): Zero-knowledge proofs and privacy patterns on Stellar. Covers Groth16 verification in smart contracts via BLS12-381 host functions (CAP-59), the BN254 + Poseidon host functions (CAP-74/75), and concrete toolchain walkthroughs for Circom, Noir, and RISC Zero. Use when building privacy-preserving applications, ZK-verifier contracts, or wiring a proving toolchain to Stellar.
+- [ZK Proofs](https://skills.stellar.org/skills/stellar-zk-proofs/SKILL.md): Zero-knowledge proofs and privacy patterns on Stellar. Covers Groth16 verification in smart contracts via BLS12-381 host functions (CAP-59), the BN254 + Poseidon host functions (CAP-74/75), and concrete toolchain walkthroughs for Circom, Noir, and RISC Zero. Use when building privacy-preserving applications, ZK-verifier contracts, or wiring a proving toolchain to Stellar.
 
 ### Cross-Chain
 
-- [Cross-Chain (CCTP, Axelar, LayerZero)](https://skills.stellar.org/skills/cross-chain/SKILL.md): Cross-chain interoperability for Stellar. Entry point with a rail-selection decision table and shared pitfalls, routing to three companion files — cctp.md (Circle CCTP V2, native USDC burn-and-mint between Stellar and EVM/Solana chains, domain 27, the CctpForwarder requirement for Stellar recipients), axelar.md (Axelar GMP for Soroban contracts calling contracts on other chains, and the Interchain Token Service for multichain tokens), and layerzero.md (LayerZero V2 OApp messaging with configurable DVN security, OFT omnichain tokens, and USDT0 — native USDT on Stellar). Also covers NEAR Intents (intent-based cross-chain swaps into XLM or Stellar USDC) at the routing level. Use when bridging USDC or USDT to or from Stellar, sending messages between a Stellar contract and another blockchain, making a token exist on multiple chains, or adding cross-chain swaps to an app.
-  - [Axelar on Stellar — GMP and Interchain Tokens](https://skills.stellar.org/skills/cross-chain/axelar.md)
-  - [CCTP V2 on Stellar — native USDC between chains](https://skills.stellar.org/skills/cross-chain/cctp.md)
-  - [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0](https://skills.stellar.org/skills/cross-chain/layerzero.md)
+- [Cross-Chain (CCTP, Axelar, LayerZero)](https://skills.stellar.org/skills/stellar-cross-chain/SKILL.md): Cross-chain interoperability for Stellar. Entry point with a rail-selection decision table and shared pitfalls, routing to three companion files — cctp.md (Circle CCTP V2, native USDC burn-and-mint between Stellar and EVM/Solana chains, domain 27, the CctpForwarder requirement for Stellar recipients), axelar.md (Axelar GMP for Soroban contracts calling contracts on other chains, and the Interchain Token Service for multichain tokens), and layerzero.md (LayerZero V2 OApp messaging with configurable DVN security, OFT omnichain tokens, and USDT0 — native USDT on Stellar). Also covers NEAR Intents (intent-based cross-chain swaps into XLM or Stellar USDC) at the routing level. Use when bridging USDC or USDT to or from Stellar, sending messages between a Stellar contract and another blockchain, making a token exist on multiple chains, or adding cross-chain swaps to an app.
+  - [Axelar on Stellar — GMP and Interchain Tokens](https://skills.stellar.org/skills/stellar-cross-chain/axelar.md)
+  - [CCTP V2 on Stellar — native USDC between chains](https://skills.stellar.org/skills/stellar-cross-chain/cctp.md)
+  - [LayerZero V2 on Stellar — omnichain messaging, OFT, and USDT0](https://skills.stellar.org/skills/stellar-cross-chain/layerzero.md)
 
 ### Post-Quantum
 
-- [Post-Quantum (ML-DSA)](https://skills.stellar.org/skills/post-quantum/SKILL.md): Post-quantum (quantum-resistant) signatures on Stellar. Entry point with the Quantum Preparedness Plan status (what works for C contract accounts today, what waits for G classic accounts), the CAP-87 ML-DSA host functions, and the pitfalls that make an ML-DSA signer bypassable, routing to contract-accounts.md (ML-DSA signers on OpenZeppelin smart accounts and in a custom __check_auth, tests, upgrading a deployed account, Crossmint, Nido, Manatee) and client-signing.md (key generation, signing auth entries, re-simulation, key custody, context strings). Use when making a Stellar wallet, smart account, exchange, custodian or issuer quantum-safe, adding ML-DSA (FIPS 204, Dilithium) signers, calling ml_dsa_65_verify or verify_sig_ml_dsa_*, or asking whether Stellar or G addresses are quantum safe, about Protocol 30 (CAP-87), or about the Stage 2 upgrade for classic accounts.
-  - [Signing with ML-DSA from a Client](https://skills.stellar.org/skills/post-quantum/client-signing.md)
-  - [ML-DSA Signers on Contract Accounts](https://skills.stellar.org/skills/post-quantum/contract-accounts.md)
+- [Post-Quantum (ML-DSA)](https://skills.stellar.org/skills/stellar-post-quantum/SKILL.md): Post-quantum (quantum-resistant) signatures on Stellar. Entry point with the Quantum Preparedness Plan status (what works for C contract accounts today, what waits for G classic accounts), the CAP-87 ML-DSA host functions, and the pitfalls that make an ML-DSA signer bypassable, routing to contract-accounts.md (ML-DSA signers on OpenZeppelin smart accounts and in a custom __check_auth, tests, upgrading a deployed account, Crossmint, Nido, Manatee) and client-signing.md (key generation, signing auth entries, re-simulation, key custody, context strings). Use when making a Stellar wallet, smart account, exchange, custodian or issuer quantum-safe, adding ML-DSA (FIPS 204, Dilithium) signers, calling ml_dsa_65_verify or verify_sig_ml_dsa_*, or asking whether Stellar or G addresses are quantum safe, about Protocol 30 (CAP-87), or about the Stage 2 upgrade for classic accounts.
+  - [Signing with ML-DSA from a Client](https://skills.stellar.org/skills/stellar-post-quantum/client-signing.md)
+  - [ML-DSA Signers on Contract Accounts](https://skills.stellar.org/skills/stellar-post-quantum/contract-accounts.md)
 
 ### Ecosystem
 
-- [SEPs, CAPs & Ecosystem](https://skills.stellar.org/skills/standards/SKILL.md): Stellar standards, ecosystem, and reference. Covers SEPs (Stellar Ecosystem Proposals), CAPs (Core Advancement Proposals), and a quick map for picking the right standard for wallets, anchors, payments, deposits/withdrawals, federation, deep links, and KYC. Also bundles ecosystem references (DeFi protocols, dev tools, wallets, infra, community projects), curated documentation links, and MCP servers (live tools such as Raven). Use when you need to know which SEP applies, or want a starting point for ecosystem integrations, official docs, or live MCP tooling.
-  - [Stellar Ecosystem](https://skills.stellar.org/skills/standards/ecosystem.md)
-  - [Curated Resources](https://skills.stellar.org/skills/standards/resources.md)
+- [SEPs, CAPs & Ecosystem](https://skills.stellar.org/skills/stellar-standards/SKILL.md): Stellar standards, ecosystem, and reference. Covers SEPs (Stellar Ecosystem Proposals), CAPs (Core Advancement Proposals), and a quick map for picking the right standard for wallets, anchors, payments, deposits/withdrawals, federation, deep links, and KYC. Also bundles ecosystem references (DeFi protocols, dev tools, wallets, infra, community projects), curated documentation links, and MCP servers (live tools such as Raven). Use when you need to know which SEP applies, or want a starting point for ecosystem integrations, official docs, or live MCP tooling.
+  - [Stellar Ecosystem](https://skills.stellar.org/skills/stellar-standards/ecosystem.md)
+  - [Curated Resources](https://skills.stellar.org/skills/stellar-standards/resources.md)
 
 ## Community Built
 

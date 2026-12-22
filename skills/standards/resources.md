@@ -75,7 +75,7 @@ For DeFi protocols, wallets, oracles, gaming/NFTs, cross-chain bridges, and buil
 
 ## Security
 
-Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the Immunefi bounty programs are covered in [the smart contract security guide](../smart-contracts/security.md). The [Security Tools catalog in ecosystem.md](ecosystem.md#security-tools) lists the tool links.
+Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the Immunefi bounty programs are covered in [the smart contract security guide](../stellar-smart-contracts/security.md). The [Security Tools catalog in ecosystem.md](ecosystem.md#security-tools) lists the tool links.
 
 Additional resources not covered there:
 - [HackerOne VDP](https://stellar.org/grants-and-funding/bug-bounty) - Web application vulnerabilities
@@ -86,7 +86,7 @@ Additional resources not covered there:
 
 ## Zero-Knowledge Proofs (Status-Sensitive)
 
-For comprehensive ZK development guidance, see the [zk-proofs skill](../zk-proofs/SKILL.md).
+For comprehensive ZK development guidance, see the [stellar-zk-proofs skill](../stellar-zk-proofs/SKILL.md).
 
 Always verify CAP status and network support before treating any ZK primitive as production-available.
 

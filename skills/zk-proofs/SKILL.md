@@ -1,5 +1,5 @@
 ---
-name: zk-proofs
+name: stellar-zk-proofs
 description: Zero-knowledge proofs and privacy patterns on Stellar. Covers Groth16 verification in smart contracts via BLS12-381 host functions (CAP-59), the BN254 + Poseidon host functions (CAP-74/75), and concrete toolchain walkthroughs for Circom, Noir, and RISC Zero. Use when building privacy-preserving applications, ZK-verifier contracts, or wiring a proving toolchain to Stellar.
 user-invocable: true
 argument-hint: "[zk task]"
@@ -18,9 +18,9 @@ ZK verification on Stellar. Capability is protocol- and SDK-version dependent �
 - Using the BN254 / Poseidon host functions (Protocol 25+)
 
 ## Related skills
-- Contract patterns and deployment → `../smart-contracts/development.md`
-- Verifier security review → `../smart-contracts/security.md`
-- CAPs referenced here → `../standards/SKILL.md`
+- Contract patterns and deployment → `../stellar-smart-contracts/development.md`
+- Verifier security review → `../stellar-smart-contracts/security.md`
+- CAPs referenced here → `../stellar-standards/SKILL.md`
 
 ## What's available — verify before building
 
@@ -237,7 +237,7 @@ For Merkle-tree commitments (privacy pools, allowlists): CAP-0075 (Protocol 25+)
 
 - Unit: input domain validation, replay protection, event correctness, malformed/tampered proof rejection (negative paths are the important ones)
 - Integration: full prove → submit → verify → state-transition flow against a local network
-- Operational: resource costs for realistic proof sizes via simulation ([command](../smart-contracts/testing.md#resource-profiling); `--send=no` prints only the return value and events) — pairing checks are expensive; budget before committing to per-transaction verification
+- Operational: resource costs for realistic proof sizes via simulation ([command](../stellar-smart-contracts/testing.md#resource-profiling); `--send=no` prints only the return value and events) — pairing checks are expensive; budget before committing to per-transaction verification
 
 ## References
 

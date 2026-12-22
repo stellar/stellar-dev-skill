@@ -1,5 +1,5 @@
 ---
-name: cross-chain
+name: stellar-cross-chain
 description: Cross-chain interoperability for Stellar. Entry point with a rail-selection decision table and shared pitfalls, routing to three companion files — cctp.md (Circle CCTP V2, native USDC burn-and-mint between Stellar and EVM/Solana chains, domain 27, the CctpForwarder requirement for Stellar recipients), axelar.md (Axelar GMP for Soroban contracts calling contracts on other chains, and the Interchain Token Service for multichain tokens), and layerzero.md (LayerZero V2 OApp messaging with configurable DVN security, OFT omnichain tokens, and USDT0 — native USDT on Stellar). Also covers NEAR Intents (intent-based cross-chain swaps into XLM or Stellar USDC) at the routing level. Use when bridging USDC or USDT to or from Stellar, sending messages between a Stellar contract and another blockchain, making a token exist on multiple chains, or adding cross-chain swaps to an app.
 user-invocable: true
 argument-hint: "[cross-chain task]"
@@ -30,11 +30,11 @@ Rules of thumb: if the asset is USDC and both ends are CCTP chains, CCTP is the 
 
 ## Related skills
 
-- Trustlines, SAC deployment, asset anatomy → `../assets/SKILL.md`
-- Writing the Stellar smart contracts that send/receive messages → `../smart-contracts/SKILL.md`
-- Frontend transaction building, Varial signing, RPC submission → `../dapp/SKILL.md`
-- Watching for the destination-side mint or contract events → `../data/SKILL.md`
-- Paying AI agents (x402/MPP) rather than bridging → `../agentic-payments/SKILL.md`
+- Trustlines, SAC deployment, asset anatomy → `../stellar-assets/SKILL.md`
+- Writing the Stellar smart contracts that send/receive messages → `../stellar-smart-contracts/SKILL.md`
+- Frontend transaction building, Varial signing, RPC submission → `../stellar-dapp/SKILL.md`
+- Watching for the destination-side mint or contract events → `../stellar-data/SKILL.md`
+- Paying AI agents (x402/MPP) rather than bridging → `../stellar-agentic-payments/SKILL.md`
 
 ## Pitfalls shared by every rail
 
@@ -42,7 +42,7 @@ These bite regardless of which rail you pick. Each companion file adds rail-spec
 
 1. **Address formats do not translate.** Stellar addresses are `strkey` strings (`G…` accounts, `C…` contracts, `M…` muxed); EVM uses 20-byte hex; Solana uses base58. Every rail defines its own encoding for foreign addresses (CCTP: raw 32-byte payloads; Axelar: strings + bytes payloads). Never paste an address from one chain into a field meant for another — encode it the way the rail specifies, and validate with the SDK (`StrKey.isValidEd25519PublicKey` / `isValidContract`) before encoding.
 2. **Decimals differ.** Classic Stellar assets and their SACs use 7 decimals, but other Stellar token contracts (ITS-deployed tokens included) declare their own — call `decimals()` instead of assuming. USDC is 6 on every supported chain except Stellar (which uses 7); EVM tokens are commonly 18; CCTP messages are always 6-decimal. Convert at every boundary and test with amounts that exercise the last digit (see the worked decimal examples in [cctp.md](cctp.md#usdc-precision-7-decimals-vs-6)). LayerZero OFTs add a second layer: an OFT declares `shared_decimals` (6 for USDT0) alongside the token's local decimals, and **silently drops the remainder below that precision on send** — quote with `quote_oft` and trust its `OFTReceipt`, not your input amount (see [layerzero.md](layerzero.md#decimals-7-local-6-shared)).
-3. **Classic Stellar recipients need a trustline first.** A `G…` account cannot receive an issued asset (USDC included) without a trustline to that asset. Bridged funds destined for an account without one will not land. Check and provision before starting the transfer — see `../assets/SKILL.md`.
+3. **Classic Stellar recipients need a trustline first.** A `G…` account cannot receive an issued asset (USDC included) without a trustline to that asset. Bridged funds destined for an account without one will not land. Check and provision before starting the transfer — see `../stellar-assets/SKILL.md`.
 4. **Cross-chain is asynchronous.** Every rail has a wait: CCTP waits for finality plus Circle's attestation (seconds to ~15 minutes depending on chain and finality threshold), Axelar waits for validator confirmation, intents wait for a market maker. Build UIs and agents around polling a status, never around "submit and assume".
 5. **Testnet first, always.** Do the full round-trip on testnet before touching mainnet — cross-chain mistakes are frequently unrecoverable by design (burns are final, and some misencodings permanently strand funds). Two rails cannot be rehearsed that way: NEAR Intents is filled by real market makers, and **USDT0 publishes no testnet deployment** even though LayerZero's testnet endpoint exists. For both, the rehearsal path is read-only quotes (`quote_oft` and `quote_send` for USDT0, dry quotes for intents) followed by a dust-sized real transfer. LayerZero also has a testnet endpoint (EID `40600`) you can point your own OApp or OFT at, but confirm one testnet send actually delivers before you rely on it — see the [status notes](layerzero.md#limitations-and-status-notes).
 

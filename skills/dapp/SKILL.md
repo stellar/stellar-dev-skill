@@ -1,5 +1,5 @@
 ---
-name: dapp
+name: stellar-dapp
 description: Stellar dApp / frontend development. Covers the JavaScript stellar-sdk (browser + Node.js), Varial wallet, Stellar Wallets Kit (multi-wallet), WalletConnect and WalletConnect Pay, Wallet Standard, smart accounts with passkeys, transaction building / signing / submission, smart contract invocation from the client, simulation, and error handling. Use when building a React/Next.js/Node.js app that talks to Stellar — classic operations or smart contracts. Blux is also an option.
 user-invocable: true
 argument-hint: "[dapp task]"
@@ -17,12 +17,12 @@ Client-side development with `@stellar/stellar-sdk`, wallet connection, signing,
 - Handling network passphrases (Mainnet / Testnet / local)
 
 ## Related skills
-- Writing the contract being invoked → `../smart-contracts/SKILL.md`
-- Issuing assets and managing trustlines → `../assets/SKILL.md`
-- Querying chain state via RPC / Horizon → `../data/SKILL.md`
-- Building paid APIs or agent payment clients → `../agentic-payments/SKILL.md`
-- SEPs the wallet/anchor flows depend on → `../standards/SKILL.md`
-- Post-quantum ML-DSA signers for smart accounts and passkey wallets → `../post-quantum/SKILL.md`
+- Writing the contract being invoked → `../stellar-smart-contracts/SKILL.md`
+- Issuing assets and managing trustlines → `../stellar-assets/SKILL.md`
+- Querying chain state via RPC / Horizon → `../stellar-data/SKILL.md`
+- Building paid APIs or agent payment clients → `../stellar-agentic-payments/SKILL.md`
+- SEPs the wallet/anchor flows depend on → `../stellar-standards/SKILL.md`
+- Post-quantum ML-DSA signers for smart accounts and passkey wallets → `../stellar-post-quantum/SKILL.md`
 
 ---
 
@@ -62,7 +62,7 @@ npx jsr add @creit-tech/stellar-wallets-kit
 
 ## SDK Initialization
 
-> For the full API reference (RPC methods, Horizon endpoints, migration guide), see the [data skill](../data/SKILL.md).
+> For the full API reference (RPC methods, Horizon endpoints, migration guide), see the [stellar-data skill](../stellar-data/SKILL.md).
 
 ### Basic Setup
 ```typescript

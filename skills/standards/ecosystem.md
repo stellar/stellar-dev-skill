@@ -209,7 +209,7 @@ Open protocol that connects mobile wallets to dapps. It defines a `stellar` name
 - **Methods**: `stellar_signXDR`, `stellar_signAndSubmitXDR`, `stellar_signMessage`, `stellar_signAuthEntry`
 - **Events**: `accountsChanged`, `chainChanged`
 - **Status**: the Stellar RPC standard is a proposal under review, so shapes can change
-- **Dapp integration**: the Stellar Wallets Kit WalletConnect module needs a project ID and app metadata. See [dapp/walletconnect.md](../dapp/walletconnect.md)
+- **Dapp integration**: the Stellar Wallets Kit WalletConnect module needs a project ID and app metadata. See [stellar-dapp/walletconnect.md](../stellar-dapp/walletconnect.md)
 
 #### WalletConnect Pay
 Payment network where WalletConnect Pay builds the payment and the wallet only signs. Supports Stellar since 29 October 2026; LOBSTR was the first live wallet.
@@ -221,7 +221,7 @@ Payment network where WalletConnect Pay builds the payment and the wallet only s
   - Advertise only `G...` accounts. Muxed (`M...`) accounts are not valid
   - The account must exist and hold a USDC trustline with enough USDC, or the gateway does not offer Stellar
   - Do not change the fee, sequence number, time bounds, memo or operations. The gateway rejects a changed envelope
-- **Implementation guide**: [dapp/walletconnect.md](../dapp/walletconnect.md#wallet-accept-walletconnect-pay)
+- **Implementation guide**: [stellar-dapp/walletconnect.md](../stellar-dapp/walletconnect.md#wallet-accept-walletconnect-pay)
 
 ## Developer Tools
 
@@ -303,7 +303,7 @@ Audited smart contract library for Stellar (track latest release tags before pin
 
 ### Security Tools
 
-Usage details, detector lists, and workflow guidance live in [the smart contract security guide](../smart-contracts/security.md#tooling). Catalog:
+Usage details, detector lists, and workflow guidance live in [the smart contract security guide](../stellar-smart-contracts/security.md#tooling). Catalog:
 
 - [Scout Soroban](https://github.com/CoinFabrik/scout-soroban) (CoinFabrik) - static analysis, 20+ detectors, VSCode extension, SARIF output ([examples](https://github.com/CoinFabrik/scout-soroban-examples))
 - [Security Detectors SDK](https://github.com/OpenZeppelin/soroban-security-detectors-sdk) (OpenZeppelin) - pre-built detectors plus a framework for custom ones
@@ -369,7 +369,7 @@ Each oracle below returns a timestamp and leaves the freshness check to your con
 
 `now` is `env.ledger().timestamp()`, in seconds. Pyth Pro timestamps are in microseconds.
 
-**Two sources for funds.** A contract that liquidates or mints against a price should read two independent oracles and refuse when they diverge past a set bound. Oracle input validation is covered in [the smart contract security guide](../smart-contracts/security.md).
+**Two sources for funds.** A contract that liquidates or mints against a price should read two independent oracles and refuse when they diverge past a set bound. Oracle input validation is covered in [the smart contract security guide](../stellar-smart-contracts/security.md).
 
 #### Reflector Network
 Community-powered price oracle for Stellar.

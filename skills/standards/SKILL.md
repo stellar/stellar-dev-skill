@@ -1,5 +1,5 @@
 ---
-name: standards
+name: stellar-standards
 description: Stellar standards, ecosystem, and reference. Covers SEPs (Stellar Ecosystem Proposals), CAPs (Core Advancement Proposals), and a quick map for picking the right standard for wallets, anchors, payments, deposits/withdrawals, federation, deep links, and KYC. Also bundles ecosystem references (DeFi protocols, dev tools, wallets, infra, community projects), curated documentation links, and MCP servers (live tools such as Raven). Use when you need to know which SEP applies, or want a starting point for ecosystem integrations, official docs, or live MCP tooling.
 user-invocable: true
 argument-hint: "[standards or ecosystem lookup]"
@@ -24,11 +24,11 @@ This file carries the SEP/CAP standards routing map. The other two live alongsid
 - Locating official docs, SDKs, or community resources
 
 ## Related skills
-- Implementing a SEP-41 token interface → `../assets/SKILL.md`, `../smart-contracts/SKILL.md`
-- Frontend SEP-7 / SEP-10 flows → `../dapp/SKILL.md`
-- CAPs for cryptography (BLS, BN254, Poseidon) → `../zk-proofs/SKILL.md`
-- x402/MPP protocol context → `../agentic-payments/SKILL.md`
-- SEP-55 verified builds for mainnet contracts → `../smart-contracts/SKILL.md`
+- Implementing a SEP-41 token interface → `../stellar-assets/SKILL.md`, `../stellar-smart-contracts/SKILL.md`
+- Frontend SEP-7 / SEP-10 flows → `../stellar-dapp/SKILL.md`
+- CAPs for cryptography (BLS, BN254, Poseidon) → `../stellar-zk-proofs/SKILL.md`
+- x402/MPP protocol context → `../stellar-agentic-payments/SKILL.md`
+- SEP-55 verified builds for mainnet contracts → `../stellar-smart-contracts/SKILL.md`
 
 ---
 
@@ -91,7 +91,7 @@ Treat this file as a routing map, not a source of final governance/status truth.
 - [CAP-0075](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0075.md): Poseidon/Poseidon2 permutation primitives — Final, Protocol 25+
 - [CAP-0079](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0079.md): muxed-address strkey conversion proposal
 - [CAP-0080](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0080.md): BN254 G1 MSM, Fr arithmetic, on-curve checks — Implemented, Protocol 26+
-- [CAP-0087](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md): ML-DSA (FIPS 204) signature verification host functions — Implemented, Protocol 30. See `../post-quantum/SKILL.md`
+- [CAP-0087](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md): ML-DSA (FIPS 204) signature verification host functions — Implemented, Protocol 30. See `../stellar-post-quantum/SKILL.md`
 
 Use the CAP preamble status fields as the source of truth for implementation readiness.
 
@@ -126,7 +126,7 @@ Use the CAP preamble status fields as the source of truth for implementation rea
 - Step 5: Document dependencies on draft standards explicitly.
 
 ## Related docs
-- Contract implementation details: [`../smart-contracts/SKILL.md`](../smart-contracts/SKILL.md)
-- Advanced architecture guidance: [`../smart-contracts/development.md`](../smart-contracts/development.md)
-- RPC and data access: [`../data/SKILL.md`](../data/SKILL.md)
-- Security considerations: [`../smart-contracts/security.md`](../smart-contracts/security.md)
+- Contract implementation details: [`../stellar-smart-contracts/SKILL.md`](../stellar-smart-contracts/SKILL.md)
+- Advanced architecture guidance: [`../stellar-smart-contracts/development.md`](../stellar-smart-contracts/development.md)
+- RPC and data access: [`../stellar-data/SKILL.md`](../stellar-data/SKILL.md)
+- Security considerations: [`../stellar-smart-contracts/security.md`](../stellar-smart-contracts/security.md)
