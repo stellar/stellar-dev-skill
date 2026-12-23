@@ -149,7 +149,7 @@ Mercury, SubQuery, Goldsky, and Zephyr VM are cataloged with docs links in [ecos
 
 ## Infrastructure
 
-Anchors, on/off ramps, and the Stellar Disbursement Platform are cataloged in [ecosystem.md](ecosystem.md#infrastructure). See also the [Anchor Platform docs](https://developers.stellar.org/docs/category/anchor-platform).
+Anchors, on/off ramps, and the Stellar Disbursement Platform are cataloged in [ecosystem.md](ecosystem.md#infrastructure). See also the [Anchor Platform docs](https://developers.stellar.org/docs/platforms/anchor-platform/admin-guide).
 
 ### RPC Providers
 - [RPC Provider Directory](https://developers.stellar.org/docs/data/apis/rpc/providers) - Full list of providers
