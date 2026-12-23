@@ -315,7 +315,7 @@ Usage details, detector lists, and workflow guidance live in [the smart contract
 
 #### Stellar CLI
 Official command-line interface for Stellar.
-- **Docs**: https://developers.stellar.org/docs/tools/stellar-cli
+- **Docs**: https://developers.stellar.org/docs/tools/cli/stellar-cli
 - **Features**: Contract build, deploy, invoke, bindings generation
 
 #### Stellar Registry
