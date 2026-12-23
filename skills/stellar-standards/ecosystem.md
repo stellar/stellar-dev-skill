@@ -477,8 +477,8 @@ Alternative explorer with contract support.
 
 #### Stellar Disbursement Platform (SDP)
 Bulk payment infrastructure for enterprises.
-- **Docs**: https://developers.stellar.org/docs/category/use-the-stellar-disbursement-platform
-- **GitHub**: https://github.com/stellar/stellar-disbursement-platform
+- **Docs**: https://developers.stellar.org/docs/platforms/stellar-disbursement-platform/admin-guide
+- **GitHub**: https://github.com/stellar/stellar-disbursement-platform-backend
 - **Use Case**: Mass payments, aid distribution, payroll
 
 ### Escrow

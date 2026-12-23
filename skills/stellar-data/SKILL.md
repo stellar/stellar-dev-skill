@@ -277,7 +277,7 @@ LIMIT 100
 ### Galexie
 
 Self-hosted data pipeline for processing Stellar ledger data:
-- https://github.com/stellar/galexie
+- https://github.com/stellar/stellar-galexie
 
 ### Data Lake
 
