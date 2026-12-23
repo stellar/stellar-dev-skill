@@ -448,7 +448,7 @@ Suite of open standards for fiat-crypto bridges.
 #### Anchor Platform
 SDF-maintained platform for building SEP-compliant anchors.
 - **Docs**: https://developers.stellar.org/docs/learn/fundamentals/anchors
-- **GitHub**: https://github.com/stellar/java-stellar-anchor-sdk
+- **GitHub**: https://github.com/stellar/anchor-platform
 
 #### TroqPay
 Global account for people and businesses, with balances in USDC on Stellar. Every account has its own Stellar address, so any Stellar app, wallet or exchange can send it USDC with no API key. Account holders add Brazilian reais by Pix and Mexican pesos by SPEI from accounts in their name, and the money arrives as USDC. The TroqPay API and TypeScript SDK pay out to bank accounts (Pix, SPEI, ACH, wire, SWIFT, SEPA) and to Stellar wallets. In production, the account owner approves each payout in the TroqPay app.
