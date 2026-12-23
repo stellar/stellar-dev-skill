@@ -105,7 +105,7 @@ First DEX and aggregator on Stellar.
 Governance-driven liquidity layer with AMM functionality.
 - **Use Case**: Liquidity incentives, AMM, governance
 - **Website**: https://aqua.network
-- **GitHub**: https://github.com/AquaToken
+- **GitHub**: https://github.com/AquariusDeFi
 - **Token**: AQUA (governance + rewards)
 - **Docs**: https://docs.aqua.network
 
