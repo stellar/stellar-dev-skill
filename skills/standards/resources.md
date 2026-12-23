@@ -75,10 +75,10 @@ For DeFi protocols, wallets, oracles, gaming/NFTs, cross-chain bridges, and buil
 
 ## Security
 
-Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the Immunefi bounty programs are covered in [the smart contract security guide](../stellar-smart-contracts/security.md). The [Security Tools catalog in ecosystem.md](ecosystem.md#security-tools) lists the tool links.
+Vulnerability patterns, checklists, tooling (static analysis, formal verification, monitoring), the Audit Bank, and the bug bounty programs are covered in [the smart contract security guide](../stellar-smart-contracts/security.md). The [Security Tools catalog in ecosystem.md](ecosystem.md#security-tools) lists the tool links.
 
 Additional resources not covered there:
-- [HackerOne VDP](https://stellar.org/grants-and-funding/bug-bounty) - Web application vulnerabilities
+- [SDF Bug Bounty Program](https://stellar.org/grants-and-funding/bug-bounty) - Eligibility and payout rules for the HackerOne program, which also covers SDF web properties
 - [Audited Projects List](https://stellar.org/audit-bank/projects) - Public audit registry
 - [Veridise Security Checklist](https://veridise.com/blog/audit-insights/building-on-stellar-soroban-grab-this-security-checklist-to-avoid-vulnerabilities/) - smart-contract security checklist
 - [CoinFabrik Audit Reports](https://www.coinfabrik.com/smart-contract-audit-reports/)
