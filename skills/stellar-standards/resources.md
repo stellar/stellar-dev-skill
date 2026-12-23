@@ -37,7 +37,7 @@ Curated documentation, SDK, tooling, and learning links. Companion to [SKILL.md]
 
 ### Stellar CLI
 - [Stellar CLI Repository](https://github.com/stellar/stellar-cli)
-- [CLI Installation](https://developers.stellar.org/docs/tools/cli/stellar-cli)
+- [CLI Installation](https://developers.stellar.org/docs/tools/cli/install-cli)
 - [CLI Commands Reference](https://github.com/stellar/stellar-cli/blob/main/FULL_HELP_DOCS.md)
 
 ### Stellar Scaffold
