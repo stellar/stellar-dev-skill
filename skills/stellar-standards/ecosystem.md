@@ -105,8 +105,7 @@ First DEX and aggregator on Stellar.
 Governance-driven liquidity layer with AMM functionality.
 - **Use Case**: Liquidity incentives, AMM, governance
 - **Website**: https://aqua.network
-- **GitHub**: https://github.com/AquaToken/soroban-amm
-- **GitHub (Org)**: https://github.com/AquaToken
+- **GitHub**: https://github.com/AquaToken
 - **Token**: AQUA (governance + rewards)
 - **Docs**: https://docs.aqua.network
 
@@ -512,11 +511,6 @@ Crowdfunding dApp with Next.js frontend.
 Learning resources and example contracts.
 - **GitHub**: https://github.com/xycloo/soroban-guide
 - **Includes**: Events, rock-paper-scissors, vaults, Dutch auctions
-
-#### Soroban Contracts (icolomina)
-Governance and investment contract examples.
-- **GitHub**: https://github.com/icolomina/soroban-contracts
-- **Includes**: Ballot voting, investment contracts, multisig
 
 #### Oracle Example
 Publisher-subscriber oracle pattern.
