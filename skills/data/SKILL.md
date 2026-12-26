@@ -216,10 +216,10 @@ const account = await rpc.getAccount(publicKey);
 ### Transaction Submission
 
 ```typescript
-// Horizon (for classic transactions)
+// Horizon (legacy apps)
 const result = await horizonServer.submitTransaction(tx);
 
-// RPC (for smart contract transactions)
+// RPC (preferred; classic and smart contract transactions)
 const response = await rpc.sendTransaction(tx); // branch on response.status (see Send Transaction)
 const result = await rpc.pollTransaction(response.hash);
 ```
