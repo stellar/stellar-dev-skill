@@ -413,7 +413,7 @@ export async function submitTransaction(signedXdr: string) {
     return submitSorobanTransaction(signedXdr);
   }
 
-  // For classic transactions, use Horizon
+  // Classic transactions: Horizon here; RPC sendTransaction also accepts them
   return submitClassicTransaction(signedXdr);
 }
 

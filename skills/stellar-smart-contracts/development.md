@@ -322,7 +322,7 @@ What to internalize:
 
   The SAC emits these same shapes with one addition: the SEP-0011 asset string (`CODE:ISSUER` or `native`) as a trailing topic.
 
-Custom token implementations, asset issuance, and SAC deployment: `../stellar-assets/SKILL.md`. Interface spec: [SEP-41](https://stellar.org/protocol/sep-41), [token interface docs](https://developers.stellar.org/docs/tokens/token-interface).
+Asset issuance and SAC deployment: `../stellar-assets/SKILL.md`. Custom token implementations: OpenZeppelin [stellar-contracts](https://github.com/OpenZeppelin/stellar-contracts). Interface spec: [SEP-41](https://stellar.org/protocol/sep-41), [token interface docs](https://developers.stellar.org/docs/tokens/token-interface).
 
 ## Upgradeability
 

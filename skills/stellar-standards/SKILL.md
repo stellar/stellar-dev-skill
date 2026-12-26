@@ -108,7 +108,7 @@ Use the CAP preamble status fields as the source of truth for implementation rea
 3. Add migration/versioning strategy before deploying upgradeable contracts.
 
 ### I am building a smart-wallet flow
-1. Use SEP-0010 for web authentication flows.
+1. Use SEP-0045 (Draft) for web authentication of contract accounts (`C...`), and SEP-0010 for classic accounts (`G...`).
 2. Review CAP-0051 for passkey-related cryptographic primitives.
 3. Align wallet UX and signing payloads with current SDK guidance.
 
