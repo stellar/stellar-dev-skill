@@ -336,6 +336,16 @@ Rust SDK for smart contract development.
 - **GitHub**: https://github.com/stellar/rs-soroban-sdk
 - **Crate**: `soroban-sdk`
 
+#### LumenWipe
+Non-custodial API and SDK for closing Stellar accounts. It returns unsigned transactions that clear an account (offers, data entries, trustlines, extra signers, DeFi positions) and merge it, sending the XLM to another account or an exchange deposit address. The user signs each one.
+- **Website**: https://www.lumenwipe.com
+- **Docs**: https://docs.lumenwipe.com
+- **GitHub**: https://github.com/LumenWipe/lumenwipe
+- **npm**: `@lumenwipe/sdk` (API client), `@lumenwipe/verify` (checks each transaction before signing)
+- **Agent Skill**: https://www.lumenwipe.com/.well-known/agent-skills/close-stellar-account/SKILL.md
+- **Use Case**: Account closing in wallets and apps, recovering XLM locked in reserves
+- **Networks**: Mainnet and Testnet. API key required
+
 ### AI & MCP Tools
 
 #### Raven
